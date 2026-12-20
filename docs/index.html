@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Hossa — Twój portfel inwestycyjny w jednym miejscu (wersja testowa)</title>
+<title data-i="title">Hossa — Twój portfel inwestycyjny w jednym miejscu (wersja testowa)</title>
 <meta name="description" content="Hossa zbiera XTB, Revolut, OKX i Binance w jednym portfelu: wartość, zyski, dywidendy, PIT-38 i codzienny dziennik z lektorem. Dane zostają na Twoim komputerze." />
-<meta property="og:title" content="Hossa — Twój portfel w jednym miejscu" />
-<meta property="og:description" content="Wszystkie Twoje rachunki w jednym miejscu. Dane tylko na Twoim komputerze. Wersja testowa." />
-<meta property="og:image" content="img/dashboard.jpg" />
+<meta property="og:title" content="Hossa" />
+<meta property="og:description" content="Hossa zbiera XTB, Revolut, OKX i Binance w jednym portfelu: wartość, zyski, dywidendy, PIT-38 i codzienny dziennik z lektorem. Dane zostają na Twoim komputerze." />
+<meta property="og:image" content="https://herrdavey.github.io/hossa-releases/img/pl/dashboard.jpg" />
 <link rel="icon" href="logo.svg" />
 <style>
   :root {--bg: #05070a; --card: rgba(255,255,255,.045); --line: rgba(255,255,255,.1); --txt: #eef2f0; --mut: rgba(238,242,240,.66);
@@ -83,27 +83,60 @@
   .glow {animation: glow 3.4s infinite ease-in-out;}
   @keyframes glow {0%, 45% {opacity: 0;} 58% {opacity: .9;} 80%, 100% {opacity: 0;}}
   @media (prefers-reduced-motion: reduce) {.hl, .hl * {animation: none !important;}}
+
+  .lang {display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-left: 18px;}
+  .lang button {background: none; border: 0; color: var(--mut); font: inherit; font-size: .85rem; font-weight: 700; padding: 6px 10px; cursor: pointer;}
+  .lang button.on {background: rgba(18,183,106,.22); color: var(--g2);}
+  .steps3 {display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s;}
+  .steps3 .card {position: relative; padding-top: 54px;}
+  .steps3 .card::before {counter-increment: s; content: counter(s); position: absolute; top: 18px; left: 22px; width: 28px; height: 28px; border-radius: 9px;
+    display: grid; place-items: center; font-weight: 900; font-size: .9rem; background: rgba(18,183,106,.2); color: var(--g2);}
+  .brokers {display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 22px;}
+  .brokers span.k {color: var(--mut); font-size: .9rem; margin-right: 4px;}
+  .pill {padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); font-weight: 700; font-size: .92rem;}
+  .pill.mut {color: var(--mut); font-weight: 600;}
+  .car {position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.5); aspect-ratio: 960 / 600; background: #0b1220;}
+  .car img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity .8s ease, transform 6s ease;}
+  .car img.on {opacity: 1; transform: none;}
+  .car-cap {display: flex; align-items: center; gap: 14px; margin-top: 14px; min-height: 2.6em;}
+  .car-cap p {margin: 0; color: var(--mut); flex: 1;}
+  .dots {display: flex; gap: 6px;} .dots button {width: 9px; height: 9px; border-radius: 99px; border: 0; background: rgba(255,255,255,.22); cursor: pointer; padding: 0; transition: width .3s, background .3s;}
+  .dots button.on {width: 26px; background: var(--acc);}
+  .show {display: grid; grid-template-columns: 1fr 1.25fr; gap: 44px; align-items: center; padding: 34px 0;}
+  .show.flip {grid-template-columns: 1.25fr 1fr;} .show.flip .txt {order: 2;}
+  .show .k {font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--acc);}
+  .show h3 {font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin: 8px 0 10px; letter-spacing: -.01em;} .show p {color: var(--mut); margin: 0;}
+  .show img {cursor: zoom-in;}
+  .news {white-space: normal;} .news ul {margin: 0; padding-left: 1.1em; color: var(--mut);} .news li {margin: 8px 0;} .news b {color: var(--txt);}
+  .news h4 {margin: 0 0 6px;}
+  .plans {display: flex; flex-wrap: wrap; gap: 10px;}
+  .reveal {opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease;} .reveal.in {opacity: 1; transform: none;}
+  #lb {position: fixed; inset: 0; background: rgba(2,4,6,.9); display: none; place-items: center; z-index: 20; padding: 3vw; cursor: zoom-out;}
+  #lb.on {display: grid;} #lb img {max-width: 100%; max-height: 92vh; border-radius: 12px; box-shadow: 0 30px 100px rgba(0,0,0,.7);}
+  #lb button {position: absolute; top: 18px; right: 22px; background: var(--card); color: var(--txt); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font: inherit; cursor: pointer;}
+  @media (max-width: 860px) {.steps3, .show, .show.flip {grid-template-columns: 1fr;} .show.flip .txt {order: 0;} .lang {margin-left: auto;}}
+  @media (prefers-reduced-motion: reduce) {.reveal {opacity: 1; transform: none; transition: none;} .car img {transition: none;}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav>
-    <img src="logo.svg" alt="" width="30" height="30" /><b>Hossa</b><span class="beta">WERSJA TESTOWA</span>
+    <img src="logo.svg" alt="" width="30" height="30" /><b>Hossa</b><span class="beta" data-i="beta">WERSJA TESTOWA</span>
     <span class="sp"></span>
-    <a class="l" href="#co-umie">Co umie</a><a class="l" href="#prywatnosc">Prywatność</a><a class="l" href="#jak-zaczac">Jak zacząć</a>
+    <a class="l" href="#co-umie" data-i="nav_feat">Co umie</a><a class="l" href="#dziennik" data-i="nav_brief">Dziennik</a>
+    <a class="l" href="#prywatnosc" data-i="nav_priv">Prywatność</a><a class="l" href="#jak-zaczac" data-i="nav_start">Jak zacząć</a>
+    <span class="lang" role="group" aria-label="Język / Language"><button data-lang="pl" class="on">PL</button><button data-lang="en">EN</button></span>
   </nav>
 
   <header class="hero">
     <div>
-      <h1>Wszystkie Twoje rachunki.<br /><em>Jeden portfel.</em></h1>
-      <p class="lead">Hossa zbiera XTB, Revolut, OKX i Binance w jednym miejscu: ile jest wart Twój portfel, ile naprawdę zarobiłeś,
-        jakie dywidendy przyjdą, ile podatku zapłacisz. Do tego codzienny dziennik z lektorem, jak poranne wiadomości —
-        tylko o Twoich inwestycjach.</p>
+      <h1 data-i="hero_t">Wszystkie Twoje rachunki.<br /><em>Jeden portfel.</em></h1>
+      <p class="lead" data-i="hero_p">Hossa zbiera XTB, Revolut, OKX i Binance w jednym miejscu: ile jest wart Twój portfel, ile naprawdę zarobiłeś, jakie dywidendy przyjdą, ile podatku zapłacisz. Do tego codzienny dziennik z lektorem, jak poranne wiadomości — tylko o Twoich inwestycjach.</p>
       <div class="btns">
-        <a class="btn main" id="dl" href="https://github.com/HerrDavey/hossa-releases/releases/latest">⬇ Pobierz dla Windows</a>
-        <a class="btn" href="#jak-zaczac">Jak zacząć?</a>
+        <a class="btn main" id="dl" href="https://github.com/HerrDavey/hossa-releases/releases/latest" data-i="dl">⬇ Pobierz dla Windows</a>
+        <a class="btn" href="#jak-zaczac" data-i="how_btn">Jak zacząć?</a>
       </div>
-      <p class="small" style="margin-top:14px"><span id="ver">Najnowsza wersja</span> · Windows 10 / 11 · do działania potrzebny klucz testera</p>
+      <p class="small" style="margin-top:14px"><span id="ver" data-i="ver_def">Najnowsza wersja</span> · <span data-i="req">Windows 10 / 11 · do działania potrzebny klucz testera</span></p>
     </div>
     <div class="logo-stage" aria-hidden="true">
       <svg class="hl" viewBox="0 0 256 256">
@@ -131,94 +164,181 @@
     </div>
   </header>
 
-  <section style="padding-top:10px">
-    <img class="shot" src="img/dashboard.jpg" alt="Pulpit Hossy: wartość portfela, wpłaty, zysk, zwrot i wykres wartości według kont" width="1440" height="900" loading="eager" />
-    <p class="small" style="margin-top:10px">Na wszystkich zrzutach: konto demonstracyjne — ceny i transakcje są fikcyjne.</p>
+  <section style="padding-top:10px" class="reveal">
+    <img class="shot zoom" data-img="dashboard" src="img/pl/dashboard.jpg" data-alt="alt_dash" alt="Pulpit Hossy: wartość portfela, wpłaty, zysk, zwrot i wykres wartości według kont" width="1440" height="900" />
+    <p class="small" style="margin-top:10px" data-i="demo_note">Na wszystkich zrzutach: konto demonstracyjne — ceny i transakcje są fikcyjne.</p>
   </section>
 
-  <section id="co-umie">
-    <h2>Co umie Hossa</h2>
-    <p class="sub">Wgrywasz wyciągi z rachunków (albo łączysz giełdę krypto kluczem tylko do odczytu) — resztę Hossa liczy sama.</p>
+  <section class="reveal">
+    <h2 data-i="steps_t">Trzy kroki i gotowe</h2>
+    <div class="steps3" style="margin-top:22px">
+      <div class="card"><h3 data-i="step1_t">Wgraj wyciągi</h3><p data-i="step1_p">Pliki z XTB, Revolut czy Binance — albo połącz giełdę krypto kluczem tylko do odczytu.</p></div>
+      <div class="card"><h3 data-i="step2_t">Hossa liczy</h3><p data-i="step2_p">Ceny, kursy walut, dywidendy, podatki i wyniki każdej pozycji — same się aktualizują.</p></div>
+      <div class="card"><h3 data-i="step3_t">Słuchasz dziennika</h3><p data-i="step3_p">Po sesji minuta o Twoim portfelu: co zrobiło wynik, co na wykresach, co przed Tobą.</p></div>
+    </div>
+    <div class="brokers"><span class="k" data-i="brokers">Działa z</span>
+      <span class="pill">XTB</span><span class="pill">Revolut</span><span class="pill" data-i="metals">Revolut Metale</span><span class="pill">OKX</span><span class="pill">Binance</span><span class="pill mut" data-i="csv">dowolny plik CSV</span>
+    </div>
+  </section>
+
+  <section id="co-umie" class="reveal">
+    <h2 data-i="feat_t">Co umie Hossa</h2>
+    <p class="sub" data-i="feat_p">Wszystko, czego potrzebujesz, żeby wiedzieć, jak naprawdę idą Twoje inwestycje.</p>
     <div class="grid">
-      <div class="card"><div class="ic">🧺</div><h3>Wszystkie konta razem</h3><p>XTB, Revolut (akcje i metale), OKX, Binance i inne z pliku CSV. Jedna wartość portfela w PLN, USD albo EUR.</p></div>
-      <div class="card"><div class="ic">📈</div><h3>Prawdziwy wynik</h3><p>Zysk po odjęciu wpłat, zwrot ważony czasem (TWR) i Twoimi pieniędzmi, wynik każdego konta i każdej pozycji.</p></div>
-      <div class="card"><div class="ic">🎙️</div><h3>Dziennik z lektorem</h3><p>Po każdej sesji: co zrobiło wynik, mapa portfela, Ty kontra rynek, sygnały z wykresów, tydzień przed nami.</p></div>
-      <div class="card"><div class="ic">💰</div><h3>Dywidendy</h3><p>Co już wpłynęło, co i kiedy przyjdzie w ciągu 12 miesięcy, z podatkiem u źródła.</p></div>
-      <div class="card"><div class="ic">🧾</div><h3>Podatki (PIT-38)</h3><p>Zyski i dywidendy do zeznania, kursy NBP z dnia przed transakcją. IKE, IKZE, PPK i OKI poza PIT-38.</p></div>
-      <div class="card"><div class="ic">🔮</div><h3>Prognoza</h3><p>Tysiące symulowanych scenariuszy dla Twojego portfela: co jest prawdopodobne, a co możliwe.</p></div>
-      <div class="card"><div class="ic">🧩</div><h3>Własne pulpity</h3><p>Do trzech własnych pulpitów z 46 klocków: liczby, wykresy, listy, cele z terminem, limity IKE / IKZE.</p></div>
-      <div class="card"><div class="ic">🔔</div><h3>Alerty</h3><p>Powiadomienia o cenach z listy obserwowanych — działają w tle, także przy zamkniętym oknie.</p></div>
+      <div class="card"><div class="ic">🧺</div><h3 data-i="f1_t">Wszystkie konta razem</h3><p data-i="f1_p">Jedna wartość portfela w PLN, USD albo EUR — akcje, ETF-y, krypto, obligacje i gotówka.</p></div>
+      <div class="card"><div class="ic">📈</div><h3 data-i="f2_t">Prawdziwy wynik</h3><p data-i="f2_p">Zysk po odjęciu wpłat, zwrot ważony czasem (TWR) i Twoimi pieniędzmi, wynik każdego konta i pozycji.</p></div>
+      <div class="card"><div class="ic">🎙️</div><h3 data-i="f3_t">Dziennik z lektorem</h3><p data-i="f3_p">Po każdej sesji: co zrobiło wynik, mapa portfela, Ty kontra rynek, sygnały z wykresów, tydzień przed nami.</p></div>
+      <div class="card"><div class="ic">💰</div><h3 data-i="f4_t">Dywidendy</h3><p data-i="f4_p">Co już wpłynęło, co i kiedy przyjdzie w ciągu 12 miesięcy, z podatkiem u źródła.</p></div>
+      <div class="card"><div class="ic">🧾</div><h3 data-i="f5_t">Podatki (PIT-38)</h3><p data-i="f5_p">Zyski i dywidendy do zeznania, kursy NBP z dnia roboczego przed transakcją. Raport także dla innych krajów.</p></div>
+      <div class="card"><div class="ic">🔮</div><h3 data-i="f6_t">Prognoza</h3><p data-i="f6_p">Tysiące symulowanych scenariuszy dla Twojego portfela: co jest prawdopodobne, a co możliwe.</p></div>
+      <div class="card"><div class="ic">🧩</div><h3 data-i="f7_t">Własne pulpity</h3><p data-i="f7_p">Do trzech własnych pulpitów z 46 klocków: liczby, wykresy, listy, cele z terminem, limity IKE / IKZE.</p></div>
+      <div class="card"><div class="ic">🔔</div><h3 data-i="f8_t">Alerty</h3><p data-i="f8_p">Powiadomienia o cenach z listy obserwowanych — działają w tle, także przy zamkniętym oknie.</p></div>
     </div>
   </section>
 
-  <section>
-    <h2>Dziennik dnia</h2>
-    <p class="sub">Krótkie nagranie z animacjami i głosem: najpierw Twój portfel, potem rynek i wiadomości o spółkach, które masz.</p>
-    <div class="shots">
-      <figure><img class="shot" src="img/brief_contrib.jpg" alt="Slajd dziennika: co zrobiło wynik sesji, pozycja po pozycji" width="960" height="600" loading="lazy" /><figcaption>Co zrobiło wynik — ile dodała lub odjęła każda pozycja</figcaption></figure>
-      <figure><img class="shot" src="img/brief_tiles.jpg" alt="Slajd dziennika: mapa portfela, kafelki wielkości pozycji w kolorze ruchu sesji" width="960" height="600" loading="lazy" /><figcaption>Mapa portfela — kafelki wielkości pozycji</figcaption></figure>
-      <figure><img class="shot" src="img/holdings.jpg" alt="Strona Pozycje: tabela pozycji i mapa" width="1440" height="900" loading="lazy" /><figcaption>Pozycje: każda pozycja, gotówka i podział portfela</figcaption></figure>
-      <figure><img class="shot" src="img/performance.jpg" alt="Strona Wyniki: zwrot w czasie" width="1440" height="900" loading="lazy" /><figcaption>Wyniki: zwrot bez zniekształceń przez wpłaty</figcaption></figure>
+  <section id="dziennik" class="reveal">
+    <h2 data-i="brief_t">Dziennik dnia</h2>
+    <p class="sub" data-i="brief_p">Krótkie nagranie z animacjami i głosem — najpierw Twój portfel, potem rynek i wiadomości o spółkach, które masz. Dwa razy dziennie: po zamknięciu sesji i „teraz”, a w weekend — portfel na weekend i tydzień przed Tobą.</p>
+    <div class="car" id="car">
+      <img data-img="brief_contrib" data-cap="b_contrib" src="img/pl/brief_contrib.jpg" alt="" class="on" />
+      <img data-img="brief_tiles" data-cap="b_tiles" src="img/pl/brief_tiles.jpg" alt="" loading="lazy" />
+      <img data-img="brief_periods" data-cap="b_periods" src="img/pl/brief_periods.jpg" alt="" loading="lazy" />
+      <img data-img="brief_snapshot" data-cap="b_snapshot" src="img/pl/brief_snapshot.jpg" alt="" loading="lazy" />
+      <img data-img="brief_trend" data-cap="b_trend" src="img/pl/brief_trend.jpg" alt="" loading="lazy" />
+      <img data-img="brief_levels" data-cap="b_levels" src="img/pl/brief_levels.jpg" alt="" loading="lazy" />
+      <img data-img="brief_weekahead" data-cap="b_week" src="img/pl/brief_weekahead.jpg" alt="" loading="lazy" />
     </div>
+    <div class="car-cap"><p id="cap">Co zrobiło wynik — ile dodała lub odjęła każda pozycja</p><div class="dots" id="dots"></div></div>
   </section>
 
-  <section id="prywatnosc">
+  <section class="reveal" style="padding-bottom:20px">
+    <div class="show"><div class="txt"><span class="k" data-i="show1_k">Wyniki</span><h3 data-i="show1_t">Ile naprawdę zarobiłeś</h3><p data-i="show1_p">Wpłaty i wypłaty nie zniekształcają zwrotu. Widzisz wynik w czasie, po kontach i latach, obok porównania z indeksem.</p></div>
+      <img class="shot zoom" data-img="performance" src="img/pl/performance.jpg" alt="" loading="lazy" width="1440" height="900" /></div>
+    <div class="show flip"><div class="txt"><span class="k" data-i="show2_k">Pozycje</span><h3 data-i="show2_t">Każda pozycja w jednej tabeli</h3><p data-i="show2_p">Ile masz, za ile kupiłeś, ile jest warte teraz — z mapą portfela, gotówką i podziałem na klasy aktywów, konta i waluty.</p></div>
+      <img class="shot zoom" data-img="holdings" src="img/pl/holdings.jpg" alt="" loading="lazy" width="1440" height="900" /></div>
+    <div class="show"><div class="txt"><span class="k" data-i="show3_k">Dywidendy</span><h3 data-i="show3_t">Pieniądze, które same przychodzą</h3><p data-i="show3_p">Miesiąc po miesiącu: co wypłacono, co jest w drodze i czego się spodziewać — sprawdzone z Twoimi wyciągami.</p></div>
+      <img class="shot zoom" data-img="dividends" src="img/pl/dividends.jpg" alt="" loading="lazy" /></div>
+    <div class="show flip"><div class="txt"><span class="k" data-i="show4_k">Prognoza</span><h3 data-i="show4_t">Gdzie może być Twój portfel za rok</h3><p data-i="show4_p">Tysiące scenariuszy z kilku modeli: zły, środkowy i dobry przypadek, szansa na stratę i na osiągnięcie Twojego celu.</p></div>
+      <img class="shot zoom" data-img="forecast" src="img/pl/forecast.jpg" alt="" loading="lazy" width="1440" height="900" /></div>
+    <div class="show"><div class="txt"><span class="k" data-i="show5_k">IKE · IKZE · PPK · OKI</span><h3 data-i="show5_t">Konta z ulgą podatkową</h3><p data-i="show5_p">Ile tegorocznego limitu już wpłaciłeś, ile zostało, ulga w PIT z IKZE i podatek, którego nie płacisz. OKI gotowe na 2027.</p></div>
+      <img class="shot zoom" data-img="wrappers" src="img/pl/wrappers.jpg" alt="" loading="lazy" /></div>
+  </section>
+
+  <section id="prywatnosc" class="reveal">
     <div class="priv">
       <div>
-        <h2>Twoje dane zostają u Ciebie</h2>
-        <p class="sub">Hossa nie ma konta w chmurze ani serwera, na który wysyła Twój portfel. Wszystko — transakcje, wyciągi,
-          wyniki — jest zapisane tylko na Twoim komputerze. Usuwasz je jednym przyciskiem w Ustawieniach.</p>
+        <h2 data-i="priv_t">Twoje dane zostają u Ciebie</h2>
+        <p class="sub" data-i="priv_p">Hossa nie ma konta w chmurze ani serwera, na który wysyła Twój portfel. Wszystko — transakcje, wyciągi, wyniki — jest zapisane tylko na Twoim komputerze. Usuwasz je jednym przyciskiem w Ustawieniach.</p>
       </div>
       <div class="card">
-        <h3 style="margin-top:0">Z czym Hossa łączy się przez internet</h3>
+        <h3 style="margin-top:0" data-i="net_t">Z czym Hossa łączy się przez internet</h3>
         <ul>
-          <li><b>Notowania i kursy walut</b> (m.in. Yahoo Finance, NBP) — wysyła tylko symbole, o których ceny pyta.</li>
-          <li><b>Nagłówki wiadomości</b> o spółkach, które masz.</li>
-          <li><b>Giełdy krypto</b> (OKX, Binance) — tylko jeśli sam je połączysz, kluczem tylko do odczytu.</li>
-          <li><b>Aktualizacje</b> — sprawdza nowe wersje na GitHubie.</li>
-          <li><b>Klucz testera</b> — raz dziennie krótka informacja: numer klucza, imię, na które został wydany, plan, daty i wersja
-            aplikacji. <b>Nic o portfelu.</b></li>
-          <li><b>Zgłoszenia problemów</b> — tylko gdy sam je wyślesz.</li>
+          <li data-i="net1"><b>Notowania i kursy walut</b> (m.in. Yahoo Finance, NBP) — wysyła tylko symbole, o których ceny pyta.</li><li data-i="net2"><b>Nagłówki wiadomości</b> o spółkach, które masz.</li><li data-i="net3"><b>Giełdy krypto</b> (OKX, Binance) — tylko jeśli sam je połączysz, kluczem tylko do odczytu.</li>
+          <li data-i="net4"><b>Aktualizacje</b> — sprawdza nowe wersje na GitHubie.</li><li data-i="net5"><b>Klucz testera</b> — raz dziennie krótka informacja: numer klucza, imię, na które został wydany, plan, daty i wersja aplikacji. <b>Nic o portfelu.</b></li><li data-i="net6"><b>Zgłoszenia problemów</b> — tylko gdy sam je wyślesz.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section id="jak-zaczac">
-    <h2>Jak zacząć</h2>
-    <p class="sub">Hossa jest w fazie testów — działa z kluczem testera.</p>
+  <section id="nowosci" class="reveal" hidden>
+    <h2 data-i="new_t">Co nowego</h2>
+    <p class="sub" data-i="new_p">Lista zmian ostatniej wersji (po angielsku, tak jak w aplikacji).</p>
+    <div class="card news"><h4 id="new-ver"></h4><div id="new-body"></div>
+      <p style="margin-top:12px"><a href="https://github.com/HerrDavey/hossa-releases/releases" data-i="new_all">Wszystkie wersje i zmiany</a> →</p></div>
+  </section>
+
+  <section id="jak-zaczac" class="reveal">
+    <h2 data-i="start_t">Jak zacząć</h2>
+    <p class="sub" data-i="start_p">Hossa jest w fazie testów — działa z kluczem testera.</p>
     <ol class="steps">
-      <li><b>Zdobądź klucz testera</b><p id="contact">Klucz dostajesz bezpośrednio od autora Hossy — napisz do niego tam, skąd znasz aplikację.</p></li>
-      <li><b>Pobierz i zainstaluj</b><p>Przycisk „Pobierz dla Windows” na górze. Instalator nie jest jeszcze podpisany certyfikatem,
-        więc Windows może pokazać ostrzeżenie SmartScreen: kliknij „Więcej informacji”, potem „Uruchom mimo to”.</p></li>
-      <li><b>Wpisz klucz i wgraj wyciągi</b><p>Jeśli wolisz najpierw się rozejrzeć, włącz konto demonstracyjne i zobacz wszystko na fikcyjnych danych.</p></li>
-      <li><b>Daj znać, co myślisz</b><p>W aplikacji jest przycisk do zgłaszania problemów i pomysłów — każde zgłoszenie jest czytane.</p></li>
+      <li><b data-i="s1_t">Zdobądź klucz testera</b><p data-i="s1_p">Klucz dostajesz bezpośrednio od autora Hossy — napisz do niego tam, skąd znasz aplikację.</p></li>
+      <li><b data-i="s2_t">Pobierz i zainstaluj</b><p data-i="s2_p">Przycisk „Pobierz dla Windows” na górze. Instalator nie jest jeszcze podpisany certyfikatem, więc Windows może pokazać ostrzeżenie SmartScreen: kliknij „Więcej informacji”, potem „Uruchom mimo to”.</p></li>
+      <li><b data-i="s3_t">Wpisz klucz i wgraj wyciągi</b><p data-i="s3_p">Jeśli wolisz najpierw się rozejrzeć, włącz konto demonstracyjne i zobacz wszystko na fikcyjnych danych.</p></li>
+      <li><b data-i="s4_t">Daj znać, co myślisz</b><p data-i="s4_p">W aplikacji jest przycisk do zgłaszania problemów i pomysłów — każde zgłoszenie jest czytane.</p></li>
     </ol>
   </section>
 
-  <section>
-    <h2>Pytania</h2>
-    <details><summary>Czy Hossa coś kosztuje?</summary><p>W czasie testów nie. Testerzy dostają klucz za darmo.</p></details>
-    <details><summary>Czy Hossa może coś kupić albo sprzedać na moim koncie?</summary><p>Nie. Hossa tylko czyta: wyciągi, które wgrywasz, i dane giełd krypto przez klucz tylko do odczytu. Nie składa zleceń.</p></details>
-    <details><summary>Czy to porada inwestycyjna?</summary><p>Nie. Hossa pokazuje liczby i informacje o Twoim portfelu i rynku — nie rekomenduje kupna ani sprzedaży. Rozliczenie podatkowe sprawdź przed złożeniem.</p></details>
-    <details><summary>A Mac albo telefon?</summary><p>Na razie tylko Windows. Wersja na telefon jest w planach.</p></details>
+  <section class="reveal">
+    <h2 data-i="faq_t">Pytania</h2>
+    <details><summary data-i="q1">Czy Hossa coś kosztuje?</summary><p data-i="a1">W czasie testów nie. Testerzy dostają klucz za darmo.</p></details>
+    <details><summary data-i="q2">Czy Hossa może coś kupić albo sprzedać na moim koncie?</summary><p data-i="a2">Nie. Hossa tylko czyta: wyciągi, które wgrywasz, i dane giełd krypto przez klucz tylko do odczytu. Nie składa zleceń.</p></details>
+    <details><summary data-i="q3">Czy to porada inwestycyjna?</summary><p data-i="a3">Nie. Hossa pokazuje liczby i informacje o Twoim portfelu i rynku — nie rekomenduje kupna ani sprzedaży. Rozliczenie podatkowe sprawdź przed złożeniem.</p></details>
+    <details><summary data-i="q4">Mój broker nie jest na liście — co wtedy?</summary><p data-i="a4">Większość brokerów pozwala pobrać historię jako CSV — Hossa ma do tego ogólny import, w którym wskazujesz kolumny. Możesz też dopisywać transakcje ręcznie. Napisz, jakiego brokera potrzebujesz.</p></details>
+    <details><summary data-i="q5">Co z moimi danymi, gdy odinstaluję Hossę?</summary><p data-i="a5">Są tylko na Twoim komputerze. Możesz je wcześniej wyeksportować albo usunąć w Ustawieniach → Usuwanie danych.</p></details>
+    <details><summary data-i="q6">A Mac albo telefon?</summary><p data-i="a6">Na razie tylko Windows. Podgląd portfela na telefonie jest w planach.</p></details>
+  </section>
+
+  <section class="reveal" style="padding-top:20px">
+    <h2 data-i="plan_t">W planach</h2>
+    <div class="plans" style="margin-top:16px"><span class="pill" data-i="plan1">Podgląd portfela na telefonie</span><span class="pill" data-i="plan2">Więcej brokerów i giełd</span>
+      <span class="pill" data-i="plan3">Wersja na Maca</span><span class="pill" data-i="plan4">Więcej języków</span></div>
   </section>
 
   <footer>
-    Hossa · wersja testowa · <a href="https://github.com/HerrDavey/hossa-releases/releases">wszystkie wersje i lista zmian</a><br />
-    Informacje w aplikacji nie są rekomendacją inwestycyjną. Zrzuty ekranu pokazują konto demonstracyjne z fikcyjnymi cenami.
+    <span data-i="foot1">Hossa · wersja testowa</span> · <a href="https://github.com/HerrDavey/hossa-releases/releases" data-i="new_all">Wszystkie wersje i zmiany</a><br />
+    <span data-i="foot2">Informacje w aplikacji nie są rekomendacją inwestycyjną. Zrzuty ekranu pokazują konto demonstracyjne z fikcyjnymi cenami.</span>
   </footer>
 </div>
+<div id="lb" role="dialog" aria-modal="true"><button type="button" data-i="close">Zamknij</button><img alt="" /></div>
 <script>
-  // the newest installer straight from GitHub (falls back to the releases page)
-  fetch("https://api.github.com/repos/HerrDavey/hossa-releases/releases/latest").then(r => r.ok ? r.json() : null).then(d => {
-    if (!d) return;
-    const exe = (d.assets || []).find(a => /\.exe$/i.test(a.name));
-    if (exe) document.getElementById("dl").href = exe.browser_download_url;
-    const v = (d.tag_name || "").replace(/^v/, "");
-    const when = d.published_at ? new Date(d.published_at).toLocaleDateString("pl-PL", {day: "numeric", month: "long", year: "numeric"}) : "";
-    if (v) document.getElementById("ver").textContent = `Wersja ${v}` + (when ? ` z ${when}` : "");
+  const T = {pl: {"title": "Hossa — Twój portfel inwestycyjny w jednym miejscu (wersja testowa)", "desc": "Hossa zbiera XTB, Revolut, OKX i Binance w jednym portfelu: wartość, zyski, dywidendy, PIT-38 i codzienny dziennik z lektorem. Dane zostają na Twoim komputerze.", "beta": "WERSJA TESTOWA", "nav_feat": "Co umie", "nav_brief": "Dziennik", "nav_priv": "Prywatność", "nav_start": "Jak zacząć", "hero_t": "Wszystkie Twoje rachunki.<br /><em>Jeden portfel.</em>", "hero_p": "Hossa zbiera XTB, Revolut, OKX i Binance w jednym miejscu: ile jest wart Twój portfel, ile naprawdę zarobiłeś, jakie dywidendy przyjdą, ile podatku zapłacisz. Do tego codzienny dziennik z lektorem, jak poranne wiadomości — tylko o Twoich inwestycjach.", "dl": "⬇ Pobierz dla Windows", "how_btn": "Jak zacząć?", "ver_def": "Najnowsza wersja", "ver_fmt": "Wersja {v} z {d}", "req": "Windows 10 / 11 · do działania potrzebny klucz testera", "demo_note": "Na wszystkich zrzutach: konto demonstracyjne — ceny i transakcje są fikcyjne.", "alt_dash": "Pulpit Hossy: wartość portfela, wpłaty, zysk, zwrot i wykres wartości według kont", "steps_t": "Trzy kroki i gotowe", "step1_t": "Wgraj wyciągi", "step1_p": "Pliki z XTB, Revolut czy Binance — albo połącz giełdę krypto kluczem tylko do odczytu.", "step2_t": "Hossa liczy", "step2_p": "Ceny, kursy walut, dywidendy, podatki i wyniki każdej pozycji — same się aktualizują.", "step3_t": "Słuchasz dziennika", "step3_p": "Po sesji minuta o Twoim portfelu: co zrobiło wynik, co na wykresach, co przed Tobą.", "brokers": "Działa z", "csv": "dowolny plik CSV", "metals": "Revolut Metale", "feat_t": "Co umie Hossa", "feat_p": "Wszystko, czego potrzebujesz, żeby wiedzieć, jak naprawdę idą Twoje inwestycje.", "f1_t": "Wszystkie konta razem", "f1_p": "Jedna wartość portfela w PLN, USD albo EUR — akcje, ETF-y, krypto, obligacje i gotówka.", "f2_t": "Prawdziwy wynik", "f2_p": "Zysk po odjęciu wpłat, zwrot ważony czasem (TWR) i Twoimi pieniędzmi, wynik każdego konta i pozycji.", "f3_t": "Dziennik z lektorem", "f3_p": "Po każdej sesji: co zrobiło wynik, mapa portfela, Ty kontra rynek, sygnały z wykresów, tydzień przed nami.", "f4_t": "Dywidendy", "f4_p": "Co już wpłynęło, co i kiedy przyjdzie w ciągu 12 miesięcy, z podatkiem u źródła.", "f5_t": "Podatki (PIT-38)", "f5_p": "Zyski i dywidendy do zeznania, kursy NBP z dnia roboczego przed transakcją. Raport także dla innych krajów.", "f6_t": "Prognoza", "f6_p": "Tysiące symulowanych scenariuszy dla Twojego portfela: co jest prawdopodobne, a co możliwe.", "f7_t": "Własne pulpity", "f7_p": "Do trzech własnych pulpitów z 46 klocków: liczby, wykresy, listy, cele z terminem, limity IKE / IKZE.", "f8_t": "Alerty", "f8_p": "Powiadomienia o cenach z listy obserwowanych — działają w tle, także przy zamkniętym oknie.", "brief_t": "Dziennik dnia", "brief_p": "Krótkie nagranie z animacjami i głosem — najpierw Twój portfel, potem rynek i wiadomości o spółkach, które masz. Dwa razy dziennie: po zamknięciu sesji i „teraz”, a w weekend — portfel na weekend i tydzień przed Tobą.", "b_contrib": "Co zrobiło wynik — ile dodała lub odjęła każda pozycja", "b_tiles": "Mapa portfela — kafelki wielkości pozycji w kolorze sesji", "b_periods": "Tydzień, miesiąc, rok — i rekord albo dystans do szczytu", "b_snapshot": "Portfel na weekend — z czego się składa", "b_trend": "Trend w portfelu — pozycje nad i pod średnią z 200 sesji", "b_levels": "Poziomy do obserwacji na następną sesję", "b_week": "Tydzień przed nami — dywidendy, wyniki, dane, zamknięte giełdy", "show1_k": "Wyniki", "show1_t": "Ile naprawdę zarobiłeś", "show1_p": "Wpłaty i wypłaty nie zniekształcają zwrotu. Widzisz wynik w czasie, po kontach i latach, obok porównania z indeksem.", "show2_k": "Pozycje", "show2_t": "Każda pozycja w jednej tabeli", "show2_p": "Ile masz, za ile kupiłeś, ile jest warte teraz — z mapą portfela, gotówką i podziałem na klasy aktywów, konta i waluty.", "show3_k": "Dywidendy", "show3_t": "Pieniądze, które same przychodzą", "show3_p": "Miesiąc po miesiącu: co wypłacono, co jest w drodze i czego się spodziewać — sprawdzone z Twoimi wyciągami.", "show4_k": "Prognoza", "show4_t": "Gdzie może być Twój portfel za rok", "show4_p": "Tysiące scenariuszy z kilku modeli: zły, środkowy i dobry przypadek, szansa na stratę i na osiągnięcie Twojego celu.", "show5_k": "IKE · IKZE · PPK · OKI", "show5_t": "Konta z ulgą podatkową", "show5_p": "Ile tegorocznego limitu już wpłaciłeś, ile zostało, ulga w PIT z IKZE i podatek, którego nie płacisz. OKI gotowe na 2027.", "priv_t": "Twoje dane zostają u Ciebie", "priv_p": "Hossa nie ma konta w chmurze ani serwera, na który wysyła Twój portfel. Wszystko — transakcje, wyciągi, wyniki — jest zapisane tylko na Twoim komputerze. Usuwasz je jednym przyciskiem w Ustawieniach.", "net_t": "Z czym Hossa łączy się przez internet", "net1": "<b>Notowania i kursy walut</b> (m.in. Yahoo Finance, NBP) — wysyła tylko symbole, o których ceny pyta.", "net2": "<b>Nagłówki wiadomości</b> o spółkach, które masz.", "net3": "<b>Giełdy krypto</b> (OKX, Binance) — tylko jeśli sam je połączysz, kluczem tylko do odczytu.", "net4": "<b>Aktualizacje</b> — sprawdza nowe wersje na GitHubie.", "net5": "<b>Klucz testera</b> — raz dziennie krótka informacja: numer klucza, imię, na które został wydany, plan, daty i wersja aplikacji. <b>Nic o portfelu.</b>", "net6": "<b>Zgłoszenia problemów</b> — tylko gdy sam je wyślesz.", "new_t": "Co nowego", "new_p": "Lista zmian ostatniej wersji (po angielsku, tak jak w aplikacji).", "new_all": "Wszystkie wersje i zmiany", "start_t": "Jak zacząć", "start_p": "Hossa jest w fazie testów — działa z kluczem testera.", "s1_t": "Zdobądź klucz testera", "s1_p": "Klucz dostajesz bezpośrednio od autora Hossy — napisz do niego tam, skąd znasz aplikację.", "s2_t": "Pobierz i zainstaluj", "s2_p": "Przycisk „Pobierz dla Windows” na górze. Instalator nie jest jeszcze podpisany certyfikatem, więc Windows może pokazać ostrzeżenie SmartScreen: kliknij „Więcej informacji”, potem „Uruchom mimo to”.", "s3_t": "Wpisz klucz i wgraj wyciągi", "s3_p": "Jeśli wolisz najpierw się rozejrzeć, włącz konto demonstracyjne i zobacz wszystko na fikcyjnych danych.", "s4_t": "Daj znać, co myślisz", "s4_p": "W aplikacji jest przycisk do zgłaszania problemów i pomysłów — każde zgłoszenie jest czytane.", "faq_t": "Pytania", "q1": "Czy Hossa coś kosztuje?", "a1": "W czasie testów nie. Testerzy dostają klucz za darmo.", "q2": "Czy Hossa może coś kupić albo sprzedać na moim koncie?", "a2": "Nie. Hossa tylko czyta: wyciągi, które wgrywasz, i dane giełd krypto przez klucz tylko do odczytu. Nie składa zleceń.", "q3": "Czy to porada inwestycyjna?", "a3": "Nie. Hossa pokazuje liczby i informacje o Twoim portfelu i rynku — nie rekomenduje kupna ani sprzedaży. Rozliczenie podatkowe sprawdź przed złożeniem.", "q4": "Mój broker nie jest na liście — co wtedy?", "a4": "Większość brokerów pozwala pobrać historię jako CSV — Hossa ma do tego ogólny import, w którym wskazujesz kolumny. Możesz też dopisywać transakcje ręcznie. Napisz, jakiego brokera potrzebujesz.", "q5": "Co z moimi danymi, gdy odinstaluję Hossę?", "a5": "Są tylko na Twoim komputerze. Możesz je wcześniej wyeksportować albo usunąć w Ustawieniach → Usuwanie danych.", "q6": "A Mac albo telefon?", "a6": "Na razie tylko Windows. Podgląd portfela na telefonie jest w planach.", "plan_t": "W planach", "plan1": "Podgląd portfela na telefonie", "plan2": "Więcej brokerów i giełd", "plan3": "Wersja na Maca", "plan4": "Więcej języków", "foot1": "Hossa · wersja testowa", "foot2": "Informacje w aplikacji nie są rekomendacją inwestycyjną. Zrzuty ekranu pokazują konto demonstracyjne z fikcyjnymi cenami.", "close": "Zamknij"}, en: {"title": "Hossa — your whole portfolio in one place (beta)", "desc": "Hossa brings XTB, Revolut, OKX and Binance into one portfolio: value, returns, dividends, taxes and a narrated daily brief. Your data stays on your computer.", "beta": "BETA", "nav_feat": "Features", "nav_brief": "Daily brief", "nav_priv": "Privacy", "nav_start": "Get started", "hero_t": "All your accounts.<br /><em>One portfolio.</em>", "hero_p": "Hossa brings XTB, Revolut, OKX and Binance together: what your portfolio is worth, what you really earned, which dividends are coming and what you'll owe in tax. Plus a narrated daily brief — like the morning news, only about your own investments.", "dl": "⬇ Download for Windows", "how_btn": "How to start?", "ver_def": "Latest version", "ver_fmt": "Version {v}, {d}", "req": "Windows 10 / 11 · needs a tester key", "demo_note": "All screenshots show the demo account — the prices and trades are made up.", "alt_dash": "Hossa's Dashboard: portfolio value, money in, profit, return and the value chart by account", "steps_t": "Three steps, that's it", "step1_t": "Load your statements", "step1_p": "Files from XTB, Revolut or Binance — or connect a crypto exchange with a read-only key.", "step2_t": "Hossa does the maths", "step2_p": "Prices, exchange rates, dividends, taxes and every position's result — kept up to date by itself.", "step3_t": "Listen to your brief", "step3_p": "After the session, a minute about your portfolio: what made the result, what the charts say, what's ahead.", "brokers": "Works with", "csv": "any CSV file", "metals": "Revolut Metals", "feat_t": "What Hossa does", "feat_p": "Everything you need to know how your investments are really doing.", "f1_t": "All accounts together", "f1_p": "One portfolio value in PLN, USD or EUR — shares, ETFs, crypto, bonds and cash.", "f2_t": "Your real return", "f2_p": "Profit after what you paid in, time- and money-weighted return, the result of every account and position.", "f3_t": "A narrated daily brief", "f3_p": "After every session: what made the result, the portfolio map, you vs the market, chart signals, the week ahead.", "f4_t": "Dividends", "f4_p": "What has come in, and what's coming over the next 12 months and when — withholding tax included.", "f5_t": "Taxes", "f5_p": "Gains and dividends for your return, with the right exchange rates — Poland's PIT-38 or a report for any country.", "f6_t": "Forecast", "f6_p": "Thousands of simulated futures for your portfolio: what's likely and what's possible.", "f7_t": "Your own dashboards", "f7_p": "Up to three dashboards of your own from 46 blocks: numbers, charts, lists, goals with a date, IKE / IKZE limits.", "f8_t": "Alerts", "f8_p": "Price alerts on your Watchlist — working in the background, even with the window closed.", "brief_t": "The daily brief", "brief_p": "A short recording with animations and a narrator — your portfolio first, then the market and news on the companies you own. Twice a day: after the session closes and \"right now\"; at the weekend, your portfolio and the week ahead.", "b_contrib": "What made the result — what each position added or took away", "b_tiles": "The portfolio map — tiles as big as the positions, coloured by the session", "b_periods": "Week, month, year — and a new high or the distance from the peak", "b_snapshot": "Your portfolio this weekend — what it's made of", "b_trend": "Trend check — positions above and below their 200-day average", "b_levels": "Levels to watch at the next session", "b_week": "The week ahead — dividends, results, data, closed markets", "show1_k": "Performance", "show1_t": "What you really earned", "show1_p": "Deposits and withdrawals don't distort the return. See it over time, by account and by year, next to an index.", "show2_k": "Holdings", "show2_t": "Every position in one table", "show2_p": "What you hold, what you paid, what it's worth now — with a portfolio map, cash and the split by asset class, account and currency.", "show3_k": "Dividends", "show3_t": "Money that comes in by itself", "show3_p": "Month by month: what was paid, what's on its way and what to expect — checked against your statements.", "show4_k": "Forecast", "show4_t": "Where your portfolio could be in a year", "show4_p": "Thousands of futures from several models: the bad, middle and good case, the chance of a loss and of reaching your goal.", "show5_k": "Polish tax-free accounts", "show5_t": "Tax-advantaged accounts", "show5_p": "Polish IKE, IKZE, PPK and OKI accounts: how much of this year's limit you've paid in, what's left, the tax relief and the tax you don't pay.", "priv_t": "Your data stays with you", "priv_p": "Hossa has no cloud account and no server it sends your portfolio to. Everything — trades, statements, results — is kept only on your computer. Delete it with one button in Settings.", "net_t": "What Hossa connects to on the internet", "net1": "<b>Prices and exchange rates</b> (Yahoo Finance, the Polish central bank and others) — only the symbols it asks about.", "net2": "<b>News headlines</b> about the companies you own.", "net3": "<b>Crypto exchanges</b> (OKX, Binance) — only if you connect them yourself, with a read-only key.", "net4": "<b>Updates</b> — it checks GitHub for new versions.", "net5": "<b>Your tester key</b> — once a day a short note: the key's number, the name it was issued to, the plan, its dates and the app version. <b>Nothing about your portfolio.</b>", "net6": "<b>Problem reports</b> — only when you send one.", "new_t": "What's new", "new_p": "The changes in the latest version.", "new_all": "All versions and changes", "start_t": "Get started", "start_p": "Hossa is in testing — it works with a tester key.", "s1_t": "Get a tester key", "s1_p": "You get the key from Hossa's author directly — write to him wherever you heard about the app.", "s2_t": "Download and install", "s2_p": "Use \"Download for Windows\" at the top. The installer isn't signed with a certificate yet, so Windows may show a SmartScreen warning: click \"More info\", then \"Run anyway\".", "s3_t": "Enter the key and load your statements", "s3_p": "If you'd like to look around first, switch on the demo account and see everything on made-up data.", "s4_t": "Tell us what you think", "s4_p": "There's a button in the app for problems and ideas — every report is read.", "faq_t": "Questions", "q1": "Does Hossa cost anything?", "a1": "Not during testing. Testers get their key for free.", "q2": "Can Hossa buy or sell anything in my account?", "a2": "No. Hossa only reads: the statements you load and crypto exchange data through a read-only key. It never places orders.", "q3": "Is this investment advice?", "a3": "No. Hossa shows numbers and information about your portfolio and the market — it doesn't recommend buying or selling. Check any tax figures before you file.", "q4": "My broker isn't on the list — what then?", "a4": "Most brokers let you download your history as CSV — Hossa has a general import where you point at the columns. You can also add trades by hand. Tell us which broker you need.", "q5": "What happens to my data if I uninstall Hossa?", "a5": "It's only on your computer. Export it first, or delete it in Settings → Delete data.", "q6": "What about a Mac or a phone?", "a6": "Windows only for now. A portfolio viewer for the phone is planned.", "plan_t": "Coming up", "plan1": "A portfolio viewer for your phone", "plan2": "More brokers and exchanges", "plan3": "A Mac version", "plan4": "More languages", "foot1": "Hossa · beta", "foot2": "Nothing in the app is investment advice. The screenshots show the demo account with made-up prices.", "close": "Close"}};
+  let lang = "pl", rel = null;
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  function pick() {
+    const q = new URLSearchParams(location.search).get("lang");
+    let s = null; try { s = localStorage.getItem("hossa-site-lang"); } catch (e) {}
+    return q === "en" || q === "pl" ? q : s === "en" || s === "pl" ? s : (navigator.language || "").toLowerCase().startsWith("pl") ? "pl" : "en";
+  }
+  function setLang(l) {
+    lang = l; document.documentElement.lang = l;
+    try { localStorage.setItem("hossa-site-lang", l); } catch (e) {}
+    $$("[data-i]").forEach((el) => { const t = T[l][el.dataset.i]; if (t != null) el.innerHTML = t; });
+    $$("[data-alt]").forEach((el) => (el.alt = T[l][el.dataset.alt]));
+    $$("[data-img]").forEach((el) => (el.src = `img/${l}/${el.dataset.img}.jpg`));
+    $('meta[name="description"]').content = T[l].desc;
+    $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === l));
+    $("#cap").textContent = T[l][slides[cur].dataset.cap];
+    showRelease();
+  }
+  // the brief's slides, one after another
+  const slides = $$("#car img"); let cur = 0, timer = null;
+  const dots = slides.map((s, k) => { const b = document.createElement("button"); b.ariaLabel = String(k + 1); b.onclick = () => go(k, true); $("#dots").append(b); return b; });
+  function go(k, user) {
+    slides[cur].classList.remove("on"); cur = (k + slides.length) % slides.length; slides[cur].classList.add("on");
+    dots.forEach((d, j) => d.classList.toggle("on", j === cur)); $("#cap").textContent = T[lang][slides[cur].dataset.cap];
+    if (user) { clearInterval(timer); timer = setInterval(() => go(cur + 1), 4500); }
+  }
+  go(0); timer = setInterval(() => go(cur + 1), 4500);
+  // screenshots open large
+  $$(".zoom, #car").forEach((el) => el.addEventListener("click", () => {
+    const src = el.id === "car" ? slides[cur].src : el.src; $("#lb img").src = src; $("#lb").classList.add("on"); }));
+  $("#lb").addEventListener("click", () => $("#lb").classList.remove("on"));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") $("#lb").classList.remove("on"); });
+  // sections slide in as you scroll
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .12});
+  $$(".reveal").forEach((el) => io.observe(el));
+  // the newest installer, its version and what's new — straight from GitHub (the buttons fall back to the releases page)
+  function md(s) {
+    const esc = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const items = []; let curItem = null;
+    s.split(/\r?\n/).forEach((ln) => { if (/^\s*[-*] /.test(ln)) { curItem = ln.replace(/^\s*[-*] /, ""); items.push(curItem); }
+      else if (curItem !== null && ln.trim()) items[items.length - 1] += " " + ln.trim(); });
+    return "<ul>" + items.slice(0, 6).map((x) => "<li>" + esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>") + "</li>").join("") + "</ul>";
+  }
+  function showRelease() {
+    if (!rel) return;
+    const v = (rel.tag_name || "").replace(/^v/, "");
+    const when = rel.published_at ? new Date(rel.published_at).toLocaleDateString(lang === "pl" ? "pl-PL" : "en-GB", {day: "numeric", month: "long", year: "numeric"}) : "";
+    if (v) $("#ver").textContent = T[lang].ver_fmt.replace("{v}", v).replace("{d}", when);
+    if (rel.body) { $("#new-ver").textContent = "Hossa " + v + (when ? " · " + when : ""); $("#new-body").innerHTML = md(rel.body); $("#nowosci").hidden = false; }
+  }
+  fetch("https://api.github.com/repos/HerrDavey/hossa-releases/releases/latest").then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!d) return; rel = d;
+    const exe = (d.assets || []).find((a) => /\.exe$/i.test(a.name)); if (exe) $("#dl").href = exe.browser_download_url;
+    showRelease();
   }).catch(() => {});
+  $$(".lang button").forEach((b) => (b.onclick = () => setLang(b.dataset.lang)));
+  setLang(pick());
 </script>
 </body>
 </html>
