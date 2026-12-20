@@ -129,7 +129,7 @@
   #hb-btn .av {width: 48px; height: 48px;} #hb-btn:hover {border-color: var(--acc);}
   @keyframes hbpulse {0%, 70% {box-shadow: 0 12px 34px rgba(0,0,0,.45), 0 0 0 0 rgba(60,242,161,.35);} 100% {box-shadow: 0 12px 34px rgba(0,0,0,.45), 0 0 0 14px rgba(60,242,161,0);}}
   .av {border-radius: 50%; background: radial-gradient(circle at 50% 35%, #173426, #07110c); display: grid; place-items: center; overflow: hidden; flex: none;}
-  .av svg {width: 86%; height: 86%; margin-top: 6%;}
+  .av svg {width: 92%; height: 92%; margin-top: 4%;}
   .bull .m-eyes {transform-box: fill-box; transform-origin: center; animation: blink 5s infinite;}
   @keyframes blink {0%, 94%, 100% {transform: none;} 96% {transform: scaleY(.1);}}
   .bull {animation: bob 4s ease-in-out infinite;} @keyframes bob {50% {transform: translateY(-3%) rotate(-2deg);}}
@@ -162,7 +162,7 @@
   @media (prefers-reduced-motion: reduce) {.bull, .bull .m-eyes, #hb-btn {animation: none;}}
 </style>
 </head>
-<body data-chat="off">  <!-- the chat comes on once its mascot is picked (maskotki.html) -->
+<body data-chat="on">  <!-- Hoss: mascot 3 (geometric) with a headset, picked 20.12 -->
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="wrap">
   <nav>
@@ -327,31 +327,7 @@
   </footer>
 </div>
 
-<template id="bull-svg"><svg class="bull" viewBox="0 0 200 200" aria-hidden="true">
-  <defs>
-    <linearGradient id="mh" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#12B76A"/><stop offset="1" stop-color="#8CFFC0"/></linearGradient>
-    <linearGradient id="mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd98f"/><stop offset="1" stop-color="#13a865"/></linearGradient>
-    <linearGradient id="mm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ffe4"/><stop offset="1" stop-color="#93f0c2"/></linearGradient>
-  </defs>
-  <g class="m-horns" fill="none" stroke="url(#mh)" stroke-width="15" stroke-linecap="round">
-    <path d="M62 74 C 44 66, 30 48, 30 22"/><path d="M138 74 C 156 66, 170 48, 170 22"/>
-  </g>
-  <path d="M40 92 C 22 86, 18 100, 30 108 C 38 112, 46 108, 50 102 Z" fill="#1fbf78"/>
-  <path d="M160 92 C 178 86, 182 100, 170 108 C 162 112, 154 108, 150 102 Z" fill="#1fbf78"/>
-  <path d="M100 58 C 132 58, 154 70, 156 100 C 158 134, 140 170, 100 176 C 60 170, 42 134, 44 100 C 46 70, 68 58, 100 58 Z" fill="url(#mf)"/>
-  <path d="M84 62 Q 100 70 116 62 Q 108 76 100 76 Q 92 76 84 62 Z" fill="#0f8f55" opacity=".55"/>
-  <g class="m-eyes">
-    <ellipse cx="76" cy="104" rx="11" ry="12.5" fill="#fff"/><ellipse cx="124" cy="104" rx="11" ry="12.5" fill="#fff"/>
-    <circle cx="78" cy="106" r="6.5" fill="#0b1a12"/><circle cx="122" cy="106" r="6.5" fill="#0b1a12"/>
-    <circle cx="80.5" cy="103" r="2.2" fill="#fff"/><circle cx="124.5" cy="103" r="2.2" fill="#fff"/>
-  </g>
-  <path d="M65 87.5 L 87 90" stroke="#0b3a24" stroke-width="5" stroke-linecap="round"/>
-  <path d="M135 87.5 L 113 90" stroke="#0b3a24" stroke-width="5" stroke-linecap="round"/>
-  <ellipse cx="100" cy="146" rx="36" ry="24" fill="url(#mm)"/>
-  <ellipse cx="86" cy="141" rx="5" ry="6.5" fill="#0f6e44"/><ellipse cx="114" cy="141" rx="5" ry="6.5" fill="#0f6e44"/>
-  <path d="M86 156 Q 100 166 114 156" fill="none" stroke="#0f6e44" stroke-width="3.5" stroke-linecap="round"/>
-</svg>
-</template>
+<template id="bull-svg"><svg class="bull" viewBox="0 0 200 200" aria-hidden="true"><polygon points="62,70 36,60 26,28 44,52 74,60" fill="#8CFFC0"/><polygon points="138,70 164,60 174,28 156,52 126,60" fill="#8CFFC0"/><polygon points="62,70 36,60 44,52 74,60" fill="#5fe6a6"/><polygon points="138,70 164,60 156,52 126,60" fill="#5fe6a6"/><polygon points="60,64 140,64 156,104 100,176 44,104" fill="#12B76A"/><polygon points="60,64 100,64 100,120 44,104" fill="#2fd48c"/><polygon points="100,64 140,64 156,104 100,120" fill="#19c477"/><polygon points="44,104 100,120 100,176" fill="#10a463"/><polygon points="72,132 128,132 116,164 84,164" fill="#c9ffe4"/><polygon points="84,164 116,164 100,172" fill="#a9f5cf"/><g class="ey"><polygon points="64,100 70,92 84,92 89,100 84,108 70,108" fill="#fff"/><polygon points="111,100 116,92 130,92 136,100 130,108 116,108" fill="#fff"/><circle cx="78" cy="101" r="5" fill="#0b1a12"/><circle cx="124" cy="101" r="5" fill="#0b1a12"/><circle cx="80" cy="98.5" r="1.8" fill="#fff"/><circle cx="126" cy="98.5" r="1.8" fill="#fff"/></g><polygon points="64,85 89,86 89,89.5 64,89" fill="#0b3a24"/><polygon points="136,85 111,86 111,89.5 136,89" fill="#0b3a24"/><rect x="86" y="140" width="6" height="8" rx="1" fill="#0f6e44"/><rect x="108" y="140" width="6" height="8" rx="1" fill="#0f6e44"/><polyline points="93,154 100,158 107,154" fill="none" stroke="#0f6e44" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><polyline points="44,104 50,70 74,54 126,54 150,70 156,104" fill="none" stroke="#0d1f16" stroke-width="7" stroke-linejoin="round"/><polygon points="34,94 50,90 54,122 38,124" fill="#0d1f16"/><polygon points="166,94 150,90 146,122 162,124" fill="#0d1f16"/><polygon points="38,100 46,98 48,116 41,118" fill="#8CFFC0" opacity=".9"/><polygon points="162,100 154,98 152,116 159,118" fill="#8CFFC0" opacity=".9"/><polyline points="152,120 148,148 124,158" fill="none" stroke="#0d1f16" stroke-width="4" stroke-linejoin="round"/><polygon points="116,153 126,152 128,163 118,164" fill="#8CFFC0"/></svg></template>
 <button id="hb-btn" type="button"><span class="av"></span><span data-i="bot_open">Zapytaj Hossa</span></button>
 <div id="hb" role="dialog" aria-label="Hoss">
   <header><span class="av"></span><div><b>Hoss</b><small data-i="bot_sub">byk od pytań o Hossę</small></div>
