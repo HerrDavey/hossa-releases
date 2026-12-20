@@ -120,9 +120,49 @@
   /* the background: slow green aurora, now and then a faint lightning far away */
   #sky {position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;}
   body {position: relative;}
+
+  /* Hoss — the bull who answers questions (a fixed answer list, no AI, nothing stored) */
+  [data-chat="off"] #hb-btn {display: none !important;}
+  #hb-btn {position: fixed; right: 22px; bottom: 22px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px;
+    border-radius: 99px; border: 1px solid rgba(60,242,161,.35); background: rgba(8,16,12,.92); color: var(--txt); font: inherit; font-weight: 700;
+    cursor: pointer; box-shadow: 0 12px 34px rgba(0,0,0,.45), 0 0 0 0 rgba(60,242,161,.4); animation: hbpulse 3.2s 2s infinite; backdrop-filter: blur(8px);}
+  #hb-btn .av {width: 48px; height: 48px;} #hb-btn:hover {border-color: var(--acc);}
+  @keyframes hbpulse {0%, 70% {box-shadow: 0 12px 34px rgba(0,0,0,.45), 0 0 0 0 rgba(60,242,161,.35);} 100% {box-shadow: 0 12px 34px rgba(0,0,0,.45), 0 0 0 14px rgba(60,242,161,0);}}
+  .av {border-radius: 50%; background: radial-gradient(circle at 50% 35%, #173426, #07110c); display: grid; place-items: center; overflow: hidden; flex: none;}
+  .av svg {width: 86%; height: 86%; margin-top: 6%;}
+  .bull .m-eyes {transform-box: fill-box; transform-origin: center; animation: blink 5s infinite;}
+  @keyframes blink {0%, 94%, 100% {transform: none;} 96% {transform: scaleY(.1);}}
+  .bull {animation: bob 4s ease-in-out infinite;} @keyframes bob {50% {transform: translateY(-3%) rotate(-2deg);}}
+  #hb {position: fixed; right: 22px; bottom: 22px; z-index: 31; width: min(380px, calc(100vw - 24px)); height: min(560px, calc(100vh - 44px));
+    display: none; flex-direction: column; border-radius: 22px; overflow: hidden; border: 1px solid rgba(60,242,161,.3);
+    background: rgba(8,13,11,.97); box-shadow: 0 30px 80px rgba(0,0,0,.6); backdrop-filter: blur(10px); transform-origin: 100% 100%;}
+  #hb.on {display: flex; animation: hbin .35s cubic-bezier(.2,1.2,.4,1);} @keyframes hbin {from {opacity: 0; transform: scale(.85) translateY(10px);}}
+  #hb header {display: flex; align-items: center; gap: 12px; padding: 14px 14px 12px; border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(18,183,106,.16), transparent);}
+  #hb header .av {width: 46px; height: 46px;} #hb header b {display: block;} #hb header small {color: var(--mut); font-size: .8rem;}
+  #hb header button {margin-left: auto; background: none; border: 0; color: var(--mut); font-size: 1.4rem; cursor: pointer; line-height: 1; padding: 4px 8px; border-radius: 8px;}
+  #hb header button:hover {color: var(--txt); background: rgba(255,255,255,.06);}
+  #hb-log {flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin;}
+  .msg {max-width: 86%; padding: 10px 13px; border-radius: 16px; font-size: .93rem; line-height: 1.45; animation: fup .3s both;}
+  .msg.bot {align-self: flex-start; background: rgba(255,255,255,.07); border-bottom-left-radius: 5px;}
+  .msg.me {align-self: flex-end; background: linear-gradient(135deg, #12B76A, #2fd48c); color: #032012; font-weight: 600; border-bottom-right-radius: 5px;}
+  .msg a {color: var(--g2);} .msg.me a {color: #032012;}
+  @keyframes fup {from {opacity: 0; transform: translateY(6px);}}
+  .typing {display: inline-flex; gap: 4px;} .typing i {width: 6px; height: 6px; border-radius: 50%; background: var(--mut); animation: dot 1s infinite;}
+  .typing i:nth-child(2) {animation-delay: .15s;} .typing i:nth-child(3) {animation-delay: .3s;}
+  @keyframes dot {50% {transform: translateY(-4px); opacity: .5;}}
+  .chips {display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px;}
+  .chips button {border: 1px solid rgba(60,242,161,.35); background: rgba(18,183,106,.1); color: var(--g2); border-radius: 99px; padding: 6px 11px;
+    font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer;} .chips button:hover {background: rgba(18,183,106,.22);}
+  #hb form {display: flex; gap: 8px; padding: 10px 12px 6px; border-top: 1px solid var(--line);}
+  #hb input {flex: 1; min-width: 0; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 12px; color: var(--txt); font: inherit; padding: 10px 12px;}
+  #hb input:focus {outline: none; border-color: var(--acc);}
+  #hb form button {border: 0; border-radius: 12px; padding: 0 14px; font: inherit; font-weight: 800; background: var(--g1); color: #032012; cursor: pointer;}
+  #hb .note {color: var(--mut); font-size: .72rem; text-align: center; padding: 0 12px 10px;}
+  @media (prefers-reduced-motion: reduce) {.bull, .bull .m-eyes, #hb-btn {animation: none;}}
 </style>
 </head>
-<body>
+<body data-chat="off">  <!-- the chat comes on once its mascot is picked (maskotki.html) -->
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="wrap">
   <nav>
@@ -271,6 +311,7 @@
     <details><summary data-i="q4">{{q4}}</summary><p data-i="a4">{{a4}}</p></details>
     <details><summary data-i="q5">{{q5}}</summary><p data-i="a5">{{a5}}</p></details>
     <details><summary data-i="q6">{{q6}}</summary><p data-i="a6">{{a6}}</p></details>
+    <details><summary data-i="q7">{{q7}}</summary><p data-i="a7">{{a7}}</p></details>
   </section>
 
   <section class="reveal" style="padding-top:20px">
@@ -281,8 +322,45 @@
 
   <footer>
     <span data-i="foot1">{{foot1}}</span> · <a href="https://github.com/HerrDavey/hossa-releases/releases" data-i="new_all">{{new_all}}</a><br />
+    <span data-i="contact">{{contact}}</span><br />
     <span data-i="foot2">{{foot2}}</span>
   </footer>
+</div>
+
+<template id="bull-svg"><svg class="bull" viewBox="0 0 200 200" aria-hidden="true">
+  <defs>
+    <linearGradient id="mh" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#12B76A"/><stop offset="1" stop-color="#8CFFC0"/></linearGradient>
+    <linearGradient id="mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd98f"/><stop offset="1" stop-color="#13a865"/></linearGradient>
+    <linearGradient id="mm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ffe4"/><stop offset="1" stop-color="#93f0c2"/></linearGradient>
+  </defs>
+  <g class="m-horns" fill="none" stroke="url(#mh)" stroke-width="15" stroke-linecap="round">
+    <path d="M62 74 C 44 66, 30 48, 30 22"/><path d="M138 74 C 156 66, 170 48, 170 22"/>
+  </g>
+  <path d="M40 92 C 22 86, 18 100, 30 108 C 38 112, 46 108, 50 102 Z" fill="#1fbf78"/>
+  <path d="M160 92 C 178 86, 182 100, 170 108 C 162 112, 154 108, 150 102 Z" fill="#1fbf78"/>
+  <path d="M100 58 C 132 58, 154 70, 156 100 C 158 134, 140 170, 100 176 C 60 170, 42 134, 44 100 C 46 70, 68 58, 100 58 Z" fill="url(#mf)"/>
+  <path d="M84 62 Q 100 70 116 62 Q 108 76 100 76 Q 92 76 84 62 Z" fill="#0f8f55" opacity=".55"/>
+  <g class="m-eyes">
+    <ellipse cx="76" cy="104" rx="11" ry="12.5" fill="#fff"/><ellipse cx="124" cy="104" rx="11" ry="12.5" fill="#fff"/>
+    <circle cx="78" cy="106" r="6.5" fill="#0b1a12"/><circle cx="122" cy="106" r="6.5" fill="#0b1a12"/>
+    <circle cx="80.5" cy="103" r="2.2" fill="#fff"/><circle cx="124.5" cy="103" r="2.2" fill="#fff"/>
+  </g>
+  <path d="M65 87.5 L 87 90" stroke="#0b3a24" stroke-width="5" stroke-linecap="round"/>
+  <path d="M135 87.5 L 113 90" stroke="#0b3a24" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="100" cy="146" rx="36" ry="24" fill="url(#mm)"/>
+  <ellipse cx="86" cy="141" rx="5" ry="6.5" fill="#0f6e44"/><ellipse cx="114" cy="141" rx="5" ry="6.5" fill="#0f6e44"/>
+  <path d="M86 156 Q 100 166 114 156" fill="none" stroke="#0f6e44" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
+</template>
+<button id="hb-btn" type="button"><span class="av"></span><span data-i="bot_open">{{bot_open}}</span></button>
+<div id="hb" role="dialog" aria-label="Hoss">
+  <header><span class="av"></span><div><b>Hoss</b><small data-i="bot_sub">{{bot_sub}}</small></div>
+    <button type="button" id="hb-x" data-i-title="bot_close" aria-label="{{bot_close}}">×</button></header>
+  <div id="hb-log" aria-live="polite"></div>
+  <div class="chips" id="hb-chips"></div>
+  <form id="hb-f" autocomplete="off"><input id="hb-in" data-i-ph="bot_ph" placeholder="{{bot_ph}}" maxlength="300" />
+    <button type="submit" data-i="bot_send">{{bot_send}}</button></form>
+  <div class="note" data-i="bot_note">{{bot_note}}</div>
 </div>
 <div id="lb" role="dialog" aria-modal="true"><button type="button" data-i="close">{{close}}</button><img alt="" /></div>
 <script>
@@ -299,6 +377,8 @@
     try { localStorage.setItem("hossa-site-lang", l); } catch (e) {}
     $$("[data-i]").forEach((el) => { const t = T[l][el.dataset.i]; if (t != null) el.innerHTML = t; });
     $$("[data-alt]").forEach((el) => (el.alt = T[l][el.dataset.alt]));
+    $$("[data-i-ph]").forEach((el) => (el.placeholder = T[l][el.dataset.iPh]));
+    $$("[data-i-title]").forEach((el) => (el.title = el.ariaLabel = T[l][el.dataset.iTitle]));
     $$("[data-img]").forEach((el) => (el.src = `img/${l}/${el.dataset.img}.jpg`));
     $('meta[name="description"]').content = T[l].desc;
     $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === l));
@@ -405,6 +485,123 @@
     if (still) { draw(0); return; }
     let last = 0;
     (function loop(t) { if (t - last > 33 && !document.hidden) { draw(t); last = t; } requestAnimationFrame(loop); })(0);
+  })();
+</script>
+
+<script>
+  // Hoss: matches the question's words against a fixed list of answers (both languages); unknown → the e-mail
+  (function () {
+    const MAIL = '<a href="mailto:hossaapplication@gmail.com">hossaapplication@gmail.com</a>';
+    const KB = [
+      {k: ["cena", "koszt", "kosztuje", "plat", "darmo", "free", "price", "cost", "pay", "paid", "subskryp", "subscription", "ile kosztuje"],
+       pl: "W czasie testów Hossa jest za darmo — testerzy dostają klucz bez opłat. Cena pełnej wersji będzie ogłoszona przed premierą.",
+       en: "Hossa is free while it's being tested — testers get their key at no cost. The full version's price will be announced before launch."},
+      {k: ["klucz", "key", "licenc", "licence", "license", "tester", "testow", "beta", "dostac", "get"],
+       pl: `Klucz testera dostaniesz mailem — napisz na ${MAIL} kilka słów o sobie i o tym, gdzie inwestujesz. Klucz odblokowuje całą aplikację na czas testów.`,
+       en: `You get a tester key by e-mail — write to ${MAIL} with a few words about you and where you invest. It unlocks the whole app for the test.`},
+      {k: ["pobra", "pobier", "download", "instal", "install", "setup", "exe"],
+       pl: "Przycisk „Pobierz dla Windows” na górze strony pobiera najnowszy instalator. Uruchom go — jeśli Windows pokaże SmartScreen, kliknij „Więcej informacji”, potem „Uruchom mimo to”.",
+       en: "The \"Download for Windows\" button at the top gets the newest installer. Run it — if Windows shows SmartScreen, click \"More info\", then \"Run anyway\"."},
+      {k: ["smartscreen", "ostrzez", "warning", "wirus", "virus", "bezpieczny instal", "podpis", "signed", "certyfik"],
+       pl: "Instalator nie jest jeszcze podpisany płatnym certyfikatem, dlatego Windows ostrzega. To normalne przy nowych programach — kliknij „Więcej informacji” → „Uruchom mimo to”.",
+       en: "The installer isn't signed with a paid certificate yet, so Windows warns about it. That's normal for new programs — click \"More info\" → \"Run anyway\"."},
+      {k: ["broker", "xtb", "revolut", "okx", "binance", "mbank", "bossa", "ibkr", "interactive", "degiro", "etoro", "trading 212", "obsluguj", "support", "which"],
+       pl: "Hossa czyta wyciągi z XTB, Revolut (akcje i metale), OKX i Binance; giełdy krypto możesz też połączyć kluczem tylko do odczytu. Innego brokera wgrasz ogólnym importem CSV albo dopiszesz transakcje ręcznie.",
+       en: "Hossa reads statements from XTB, Revolut (shares and metals), OKX and Binance; crypto exchanges can also be connected with a read-only key. Any other broker goes in through the general CSV import, or by hand."},
+      {k: ["csv", "inny broker", "other broker", "nie ma", "missing", "reczn", "manual", "hand"],
+       pl: "Większość brokerów daje historię jako CSV — w Hossie wskazujesz, która kolumna to data, symbol, ilość i cena, i gotowe. Transakcje możesz też dopisywać ręcznie.",
+       en: "Most brokers export history as CSV — in Hossa you point at which column is the date, symbol, quantity and price, and that's it. You can also add trades by hand."},
+      {k: ["dane", "prywat", "privacy", "data", "chmur", "cloud", "serwer", "server", "bezpiecz", "secure", "safe", "wysyla", "send"],
+       pl: "Twoje dane zostają na Twoim komputerze — Hossa nie ma chmury ani serwera z Twoim portfelem. Przez internet pobiera tylko ceny, kursy, wiadomości i aktualizacje; szczegóły są w sekcji „Prywatność”.",
+       en: "Your data stays on your computer — Hossa has no cloud or server holding your portfolio. Online it only fetches prices, rates, news and updates; details are in the \"Privacy\" section."},
+      {k: ["kupi", "sprzeda", "zlecen", "trade", "buy", "sell", "order", "dostep do konta", "access", "haslo", "password"],
+       pl: "Nie — Hossa tylko czyta. Nie zna haseł do Twoich kont i nie składa zleceń. Giełdy krypto łączysz kluczem tylko do odczytu.",
+       en: "No — Hossa only reads. It doesn't know your account passwords and never places orders. Crypto exchanges are connected with a read-only key."},
+      {k: ["mac", "maca", "macu", "macos", "macbook", "apple", "linux", "telefon", "phone", "android", "iphone", "ios", "mobil", "system", "windows", "wymagan", "requirement"],
+       pl: "Na razie Hossa działa na Windows 10 i 11. Podgląd portfela na telefonie jest w planach; wersja na Maca też, ale później.",
+       en: "For now Hossa runs on Windows 10 and 11. A portfolio viewer for the phone is planned; a Mac version too, but later."},
+      {k: ["podat", "pit", "tax", "belk", "rozlicz", "zeznan", "nbp"],
+       pl: "Hossa liczy zyski i dywidendy do PIT-38 z kursami NBP z dnia roboczego przed transakcją i robi raport także dla innych krajów. To pomoc — przed złożeniem sprawdź liczby.",
+       en: "Hossa works out gains and dividends for your return with the right exchange rates — Poland's PIT-38 or a report for other countries. It's a help: check the figures before you file."},
+      {k: ["ike", "ikze", "ppk", "oki", "emerytal", "retire"],
+       pl: "Konta IKE, IKZE, PPK i OKI oznaczasz w Hossie — są pominięte w PIT-38, a Hossa pokazuje, ile tegorocznego limitu już wpłaciłeś, ulgę z IKZE i zaoszczędzony podatek.",
+       en: "Mark an account as Polish IKE, IKZE, PPK or OKI — it's left out of the tax report, and Hossa shows how much of the year's limit you've paid in, the relief and the tax you saved."},
+      {k: ["dziennik", "brief", "lektor", "narrator", "glos", "voice", "podcast", "nagrani"],
+       pl: "Dziennik to krótkie nagranie z animacjami i lektorem: po sesji — co zrobiło wynik, mapa portfela, Ty kontra rynek, sygnały z wykresów; w weekend — portfel i tydzień przed Tobą.",
+       en: "The brief is a short recording with animations and a narrator: after the session — what made the result, the portfolio map, you vs the market, chart signals; at the weekend — your portfolio and the week ahead."},
+      {k: ["dywidend", "dividend"],
+       pl: "Hossa pokazuje dywidendy, które wpłynęły, i te, które przyjdą w ciągu 12 miesięcy — z datami i podatkiem u źródła, sprawdzone z Twoimi wyciągami.",
+       en: "Hossa shows the dividends you've received and those coming in the next 12 months — with dates and withholding tax, checked against your statements."},
+      {k: ["prognoz", "forecast", "przyszl", "future", "symulac", "monte"],
+       pl: "Prognoza to tysiące symulowanych scenariuszy dla Twojego portfela z kilku modeli: zły, środkowy i dobry przypadek, szansa straty i szansa na Twój cel. To nie rekomendacja.",
+       en: "The forecast is thousands of simulated futures for your portfolio from several models: the bad, middle and good case, the chance of a loss and of reaching your goal. It isn't advice."},
+      {k: ["rada", "porad", "rekomend", "advice", "recommend", "co kupic", "what to buy", "polec"],
+       pl: "Hossa nie doradza, co kupić ani sprzedać — pokazuje liczby i informacje o Twoim portfelu i rynku. Decyzje są Twoje.",
+       en: "Hossa doesn't tell you what to buy or sell — it shows numbers and information about your portfolio and the market. The decisions are yours."},
+      {k: ["jezyk", "language", "polski", "angiel", "english", "polish"],
+       pl: "Aplikacja jest po polsku i po angielsku — zmienisz to w Ustawieniach.",
+       en: "The app speaks English and Polish — switch in Settings."},
+      {k: ["aktualiz", "update", "wersj", "version", "nowosc", "new"],
+       pl: "Hossa sama sprawdza nowe wersje i proponuje aktualizację. Co nowego w ostatniej — zobacz sekcję „Co nowego” na tej stronie.",
+       en: "Hossa checks for new versions by itself and offers to update. What changed in the latest one is in \"What's new\" on this page."},
+      {k: ["odinstal", "uninstall", "usun", "delete", "remove", "eksport", "export", "kopi", "backup"],
+       pl: "Dane możesz wyeksportować albo usunąć w Ustawieniach → Usuwanie danych. Po odinstalowaniu nic nie zostaje poza Twoim komputerem, bo nigdzie indziej nie trafiło.",
+       en: "Export or delete your data in Settings → Delete data. Nothing is left anywhere else after uninstalling, because it never went anywhere else."},
+      {k: ["demo", "przyklad", "sample", "wyprobow", "try"],
+       pl: "W aplikacji możesz włączyć konto demonstracyjne — wszystko na fikcyjnych danych, żeby się rozejrzeć przed wgraniem swoich wyciągów.",
+       en: "You can switch on the demo account in the app — everything on made-up data, to look around before loading your statements."},
+      {k: ["kontakt", "contact", "mail", "email", "e-mail", "napisac", "write", "autor", "author", "wsparc", "support", "pomoc", "help", "blad", "bug", "problem"],
+       pl: `Napisz na ${MAIL}. W aplikacji jest też przycisk do zgłaszania problemów — każde zgłoszenie jest czytane.`,
+       en: `Write to ${MAIL}. There's also a button in the app for reporting problems — every report is read.`},
+      {k: ["kim jestes", "who are you", "hoss", "byk", "bull", "imie", "name"],
+       pl: "Jestem Hoss — byk z logo Hossy. Uparty, ale przyjazny: odpowiadam na pytania o aplikację.",
+       en: "I'm Hoss — the bull from Hossa's logo. Stubborn but friendly: I answer questions about the app."},
+      {k: ["czesc", "hej", "siema", "dzien dobry", "witaj", "hello", "hi", "hey"],
+       pl: "Cześć! O co chcesz zapytać?", en: "Hi! What would you like to know?"},
+      {k: ["dzieki", "dziekuje", "thanks", "thank"],
+       pl: "Nie ma sprawy! 🐂", en: "Any time! 🐂"},
+    ];
+    const CHIPS = {pl: ["Ile kosztuje?", "Jak dostać klucz?", "Jakie brokery?", "Co z moimi danymi?", "Kontakt"],
+                   en: ["How much is it?", "How do I get a key?", "Which brokers?", "What about my data?", "Contact"]};
+    const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
+    function answer(q) {
+      const t = " " + norm(q).replace(/[^a-z0-9 ]+/g, " ") + " ";
+      let best = null, score = 0;
+      for (const e of KB) {
+        let s = 0;
+        for (const k of e.k) { const kk = norm(k); if (kk.length <= 3 ? t.includes(" " + kk + " ") : t.includes(kk)) s += kk.length > 5 ? 2 : 1; }
+        if (s > score) { score = s; best = e; }
+      }
+      const L = document.documentElement.lang === "en" ? "en" : "pl";
+      return best ? best[L] : (L === "pl" ? `Tego nie wiem — napisz na ${MAIL}, odpowiemy.` : `I don't know that one — write to ${MAIL} and we'll answer.`);
+    }
+    const tpl = document.getElementById("bull-svg").innerHTML;
+    let n = 0;
+    document.querySelectorAll(".av").forEach((el) => { n++; el.innerHTML = tpl.replace(/id="m(h|f|m)"/g, `id="m$1${n}"`).replace(/url\(#m(h|f|m)\)/g, `url(#m$1${n})`); });
+    const box = document.getElementById("hb"), log = document.getElementById("hb-log"), inp = document.getElementById("hb-in");
+    const say = (html, who) => { const d = document.createElement("div"); d.className = "msg " + who; d.innerHTML = html; log.append(d); log.scrollTop = log.scrollHeight; return d; };
+    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    function chips() {
+      const L = document.documentElement.lang === "en" ? "en" : "pl", c = document.getElementById("hb-chips"); c.innerHTML = "";
+      CHIPS[L].forEach((q) => { const b = document.createElement("button"); b.type = "button"; b.textContent = q; b.onclick = () => ask(q); c.append(b); });
+    }
+    function ask(q) {
+      q = q.trim(); if (!q) return; say(esc(q), "me"); inp.value = "";
+      const typing = say('<span class="typing"><i></i><i></i><i></i></span>', "bot");
+      setTimeout(() => { typing.innerHTML = answer(q); log.scrollTop = log.scrollHeight; }, 500 + Math.min(q.length * 12, 700));
+    }
+    let started = false;
+    function open() {
+      box.classList.add("on"); document.getElementById("hb-btn").style.display = "none"; chips();
+      if (!started) { started = true; say(T[document.documentElement.lang === "en" ? "en" : "pl"].bot_hi, "bot"); }
+      setTimeout(() => inp.focus(), 50);
+    }
+    function close() { box.classList.remove("on"); document.getElementById("hb-btn").style.display = ""; }
+    document.getElementById("hb-btn").onclick = open;
+    document.getElementById("hb-x").onclick = close;
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && box.classList.contains("on")) close(); });
+    document.getElementById("hb-f").onsubmit = (e) => { e.preventDefault(); ask(inp.value); };
+    document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { if (box.classList.contains("on")) chips(); }));
   })();
 </script>
 </body>

@@ -1,124 +1,486 @@
 {
-  "title": {"pl": "Hossa — Twój portfel inwestycyjny w jednym miejscu (wersja testowa)", "en": "Hossa — your whole portfolio in one place (beta)"},
-  "desc": {"pl": "Hossa zbiera XTB, Revolut, OKX i Binance w jednym portfelu: wartość, zyski, dywidendy, PIT-38 i codzienny dziennik z lektorem. Dane zostają na Twoim komputerze.", "en": "Hossa brings XTB, Revolut, OKX and Binance into one portfolio: value, returns, dividends, taxes and a narrated daily brief. Your data stays on your computer."},
-  "beta": {"pl": "WERSJA TESTOWA", "en": "BETA"},
-  "nav_feat": {"pl": "Co umie", "en": "Features"},
-  "nav_brief": {"pl": "Dziennik", "en": "Daily brief"},
-  "nav_priv": {"pl": "Prywatność", "en": "Privacy"},
-  "nav_start": {"pl": "Jak zacząć", "en": "Get started"},
-
-  "hero_t": {"pl": "Wszystkie Twoje rachunki.<br /><em>Jeden portfel.</em>", "en": "All your accounts.<br /><em>One portfolio.</em>"},
-  "hero_p": {"pl": "Hossa zbiera XTB, Revolut, OKX i Binance w jednym miejscu: ile jest wart Twój portfel, ile naprawdę zarobiłeś, jakie dywidendy przyjdą, ile podatku zapłacisz. Do tego codzienny dziennik z lektorem, jak poranne wiadomości — tylko o Twoich inwestycjach.", "en": "Hossa brings XTB, Revolut, OKX and Binance together: what your portfolio is worth, what you really earned, which dividends are coming and what you'll owe in tax. Plus a narrated daily brief — like the morning news, only about your own investments."},
-  "dl": {"pl": "⬇ Pobierz dla Windows", "en": "⬇ Download for Windows"},
-  "how_btn": {"pl": "Jak zacząć?", "en": "How to start?"},
-  "ver_def": {"pl": "Najnowsza wersja", "en": "Latest version"},
-  "ver_fmt": {"pl": "Wersja {v} z {d}", "en": "Version {v}, {d}"},
-  "req": {"pl": "Windows 10 / 11 · do działania potrzebny klucz testera", "en": "Windows 10 / 11 · needs a tester key"},
-  "demo_note": {"pl": "Na wszystkich zrzutach: konto demonstracyjne — ceny i transakcje są fikcyjne.", "en": "All screenshots show the demo account — the prices and trades are made up."},
-  "alt_dash": {"pl": "Pulpit Hossy: wartość portfela, wpłaty, zysk, zwrot i wykres wartości według kont", "en": "Hossa's Dashboard: portfolio value, money in, profit, return and the value chart by account"},
-
-  "steps_t": {"pl": "Trzy kroki i gotowe", "en": "Three steps, that's it"},
-  "step1_t": {"pl": "Wgraj wyciągi", "en": "Load your statements"},
-  "step1_p": {"pl": "Pliki z XTB, Revolut czy Binance — albo połącz giełdę krypto kluczem tylko do odczytu.", "en": "Files from XTB, Revolut or Binance — or connect a crypto exchange with a read-only key."},
-  "step2_t": {"pl": "Hossa liczy", "en": "Hossa does the maths"},
-  "step2_p": {"pl": "Ceny, kursy walut, dywidendy, podatki i wyniki każdej pozycji — same się aktualizują.", "en": "Prices, exchange rates, dividends, taxes and every position's result — kept up to date by itself."},
-  "step3_t": {"pl": "Słuchasz dziennika", "en": "Listen to your brief"},
-  "step3_p": {"pl": "Po sesji minuta o Twoim portfelu: co zrobiło wynik, co na wykresach, co przed Tobą.", "en": "After the session, a minute about your portfolio: what made the result, what the charts say, what's ahead."},
-  "brokers": {"pl": "Działa z", "en": "Works with"},
-  "csv": {"pl": "dowolny plik CSV", "en": "any CSV file"},
-  "metals": {"pl": "Revolut Metale", "en": "Revolut Metals"},
-
-  "feat_t": {"pl": "Co umie Hossa", "en": "What Hossa does"},
-  "feat_p": {"pl": "Wszystko, czego potrzebujesz, żeby wiedzieć, jak naprawdę idą Twoje inwestycje.", "en": "Everything you need to know how your investments are really doing."},
-  "f1_t": {"pl": "Wszystkie konta razem", "en": "All accounts together"},
-  "f1_p": {"pl": "Jedna wartość portfela w PLN, USD albo EUR — akcje, ETF-y, krypto, obligacje i gotówka.", "en": "One portfolio value in PLN, USD or EUR — shares, ETFs, crypto, bonds and cash."},
-  "f2_t": {"pl": "Prawdziwy wynik", "en": "Your real return"},
-  "f2_p": {"pl": "Zysk po odjęciu wpłat, zwrot ważony czasem (TWR) i Twoimi pieniędzmi, wynik każdego konta i pozycji.", "en": "Profit after what you paid in, time- and money-weighted return, the result of every account and position."},
-  "f3_t": {"pl": "Dziennik z lektorem", "en": "A narrated daily brief"},
-  "f3_p": {"pl": "Po każdej sesji: co zrobiło wynik, mapa portfela, Ty kontra rynek, sygnały z wykresów, tydzień przed nami.", "en": "After every session: what made the result, the portfolio map, you vs the market, chart signals, the week ahead."},
-  "f4_t": {"pl": "Dywidendy", "en": "Dividends"},
-  "f4_p": {"pl": "Co już wpłynęło, co i kiedy przyjdzie w ciągu 12 miesięcy, z podatkiem u źródła.", "en": "What has come in, and what's coming over the next 12 months and when — withholding tax included."},
-  "f5_t": {"pl": "Podatki (PIT-38)", "en": "Taxes"},
-  "f5_p": {"pl": "Zyski i dywidendy do zeznania, kursy NBP z dnia roboczego przed transakcją. Raport także dla innych krajów.", "en": "Gains and dividends for your return, with the right exchange rates — Poland's PIT-38 or a report for any country."},
-  "f6_t": {"pl": "Prognoza", "en": "Forecast"},
-  "f6_p": {"pl": "Tysiące symulowanych scenariuszy dla Twojego portfela: co jest prawdopodobne, a co możliwe.", "en": "Thousands of simulated futures for your portfolio: what's likely and what's possible."},
-  "f7_t": {"pl": "Własne pulpity", "en": "Your own dashboards"},
-  "f7_p": {"pl": "Do trzech własnych pulpitów z 46 klocków: liczby, wykresy, listy, cele z terminem, limity IKE / IKZE.", "en": "Up to three dashboards of your own from 46 blocks: numbers, charts, lists, goals with a date, IKE / IKZE limits."},
-  "f8_t": {"pl": "Alerty", "en": "Alerts"},
-  "f8_p": {"pl": "Powiadomienia o cenach z listy obserwowanych — działają w tle, także przy zamkniętym oknie.", "en": "Price alerts on your Watchlist — working in the background, even with the window closed."},
-
-  "brief_t": {"pl": "Dziennik dnia", "en": "The daily brief"},
-  "brief_p": {"pl": "Krótkie nagranie z animacjami i głosem — najpierw Twój portfel, potem rynek i wiadomości o spółkach, które masz. Dwa razy dziennie: po zamknięciu sesji i „teraz”, a w weekend — portfel na weekend i tydzień przed Tobą.", "en": "A short recording with animations and a narrator — your portfolio first, then the market and news on the companies you own. Twice a day: after the session closes and \"right now\"; at the weekend, your portfolio and the week ahead."},
-  "b_contrib": {"pl": "Co zrobiło wynik — ile dodała lub odjęła każda pozycja", "en": "What made the result — what each position added or took away"},
-  "b_tiles": {"pl": "Mapa portfela — kafelki wielkości pozycji w kolorze sesji", "en": "The portfolio map — tiles as big as the positions, coloured by the session"},
-  "b_periods": {"pl": "Tydzień, miesiąc, rok — i rekord albo dystans do szczytu", "en": "Week, month, year — and a new high or the distance from the peak"},
-  "b_snapshot": {"pl": "Portfel na weekend — z czego się składa", "en": "Your portfolio this weekend — what it's made of"},
-  "b_trend": {"pl": "Trend w portfelu — pozycje nad i pod średnią z 200 sesji", "en": "Trend check — positions above and below their 200-day average"},
-  "b_levels": {"pl": "Poziomy do obserwacji na następną sesję", "en": "Levels to watch at the next session"},
-  "b_week": {"pl": "Tydzień przed nami — dywidendy, wyniki, dane, zamknięte giełdy", "en": "The week ahead — dividends, results, data, closed markets"},
-
-  "show1_k": {"pl": "Wyniki", "en": "Performance"},
-  "show1_t": {"pl": "Ile naprawdę zarobiłeś", "en": "What you really earned"},
-  "show1_p": {"pl": "Wpłaty i wypłaty nie zniekształcają zwrotu. Widzisz wynik w czasie, po kontach i latach, obok porównania z indeksem.", "en": "Deposits and withdrawals don't distort the return. See it over time, by account and by year, next to an index."},
-  "show2_k": {"pl": "Pozycje", "en": "Holdings"},
-  "show2_t": {"pl": "Każda pozycja w jednej tabeli", "en": "Every position in one table"},
-  "show2_p": {"pl": "Ile masz, za ile kupiłeś, ile jest warte teraz — z mapą portfela, gotówką i podziałem na klasy aktywów, konta i waluty.", "en": "What you hold, what you paid, what it's worth now — with a portfolio map, cash and the split by asset class, account and currency."},
-  "show3_k": {"pl": "Dywidendy", "en": "Dividends"},
-  "show3_t": {"pl": "Pieniądze, które same przychodzą", "en": "Money that comes in by itself"},
-  "show3_p": {"pl": "Miesiąc po miesiącu: co wypłacono, co jest w drodze i czego się spodziewać — sprawdzone z Twoimi wyciągami.", "en": "Month by month: what was paid, what's on its way and what to expect — checked against your statements."},
-  "show4_k": {"pl": "Prognoza", "en": "Forecast"},
-  "show4_t": {"pl": "Gdzie może być Twój portfel za rok", "en": "Where your portfolio could be in a year"},
-  "show4_p": {"pl": "Tysiące scenariuszy z kilku modeli: zły, środkowy i dobry przypadek, szansa na stratę i na osiągnięcie Twojego celu.", "en": "Thousands of futures from several models: the bad, middle and good case, the chance of a loss and of reaching your goal."},
-  "show5_k": {"pl": "IKE · IKZE · PPK · OKI", "en": "Polish tax-free accounts"},
-  "show5_t": {"pl": "Konta z ulgą podatkową", "en": "Tax-advantaged accounts"},
-  "show5_p": {"pl": "Ile tegorocznego limitu już wpłaciłeś, ile zostało, ulga w PIT z IKZE i podatek, którego nie płacisz. OKI gotowe na 2027.", "en": "Polish IKE, IKZE, PPK and OKI accounts: how much of this year's limit you've paid in, what's left, the tax relief and the tax you don't pay."},
-
-  "priv_t": {"pl": "Twoje dane zostają u Ciebie", "en": "Your data stays with you"},
-  "priv_p": {"pl": "Hossa nie ma konta w chmurze ani serwera, na który wysyła Twój portfel. Wszystko — transakcje, wyciągi, wyniki — jest zapisane tylko na Twoim komputerze. Usuwasz je jednym przyciskiem w Ustawieniach.", "en": "Hossa has no cloud account and no server it sends your portfolio to. Everything — trades, statements, results — is kept only on your computer. Delete it with one button in Settings."},
-  "net_t": {"pl": "Z czym Hossa łączy się przez internet", "en": "What Hossa connects to on the internet"},
-  "net1": {"pl": "<b>Notowania i kursy walut</b> (m.in. Yahoo Finance, NBP) — wysyła tylko symbole, o których ceny pyta.", "en": "<b>Prices and exchange rates</b> (Yahoo Finance, the Polish central bank and others) — only the symbols it asks about."},
-  "net2": {"pl": "<b>Nagłówki wiadomości</b> o spółkach, które masz.", "en": "<b>News headlines</b> about the companies you own."},
-  "net3": {"pl": "<b>Giełdy krypto</b> (OKX, Binance) — tylko jeśli sam je połączysz, kluczem tylko do odczytu.", "en": "<b>Crypto exchanges</b> (OKX, Binance) — only if you connect them yourself, with a read-only key."},
-  "net4": {"pl": "<b>Aktualizacje</b> — sprawdza nowe wersje na GitHubie.", "en": "<b>Updates</b> — it checks GitHub for new versions."},
-  "net5": {"pl": "<b>Klucz testera</b> — raz dziennie krótka informacja: numer klucza, imię, na które został wydany, plan, daty i wersja aplikacji. <b>Nic o portfelu.</b>", "en": "<b>Your tester key</b> — once a day a short note: the key's number, the name it was issued to, the plan, its dates and the app version. <b>Nothing about your portfolio.</b>"},
-  "net6": {"pl": "<b>Zgłoszenia problemów</b> — tylko gdy sam je wyślesz.", "en": "<b>Problem reports</b> — only when you send one."},
-
-  "new_t": {"pl": "Co nowego", "en": "What's new"},
-  "new_p": {"pl": "Lista zmian ostatniej wersji (po angielsku, tak jak w aplikacji).", "en": "The changes in the latest version."},
-  "new_all": {"pl": "Wszystkie wersje i zmiany", "en": "All versions and changes"},
-
-  "start_t": {"pl": "Jak zacząć", "en": "Get started"},
-  "start_p": {"pl": "Hossa jest w fazie testów — działa z kluczem testera.", "en": "Hossa is in testing — it works with a tester key."},
-  "s1_t": {"pl": "Zdobądź klucz testera", "en": "Get a tester key"},
-  "s1_p": {"pl": "Klucz dostajesz bezpośrednio od autora Hossy — napisz do niego tam, skąd znasz aplikację.", "en": "You get the key from Hossa's author directly — write to him wherever you heard about the app."},
-  "s2_t": {"pl": "Pobierz i zainstaluj", "en": "Download and install"},
-  "s2_p": {"pl": "Przycisk „Pobierz dla Windows” na górze. Instalator nie jest jeszcze podpisany certyfikatem, więc Windows może pokazać ostrzeżenie SmartScreen: kliknij „Więcej informacji”, potem „Uruchom mimo to”.", "en": "Use \"Download for Windows\" at the top. The installer isn't signed with a certificate yet, so Windows may show a SmartScreen warning: click \"More info\", then \"Run anyway\"."},
-  "s3_t": {"pl": "Wpisz klucz i wgraj wyciągi", "en": "Enter the key and load your statements"},
-  "s3_p": {"pl": "Jeśli wolisz najpierw się rozejrzeć, włącz konto demonstracyjne i zobacz wszystko na fikcyjnych danych.", "en": "If you'd like to look around first, switch on the demo account and see everything on made-up data."},
-  "s4_t": {"pl": "Daj znać, co myślisz", "en": "Tell us what you think"},
-  "s4_p": {"pl": "W aplikacji jest przycisk do zgłaszania problemów i pomysłów — każde zgłoszenie jest czytane.", "en": "There's a button in the app for problems and ideas — every report is read."},
-
-  "faq_t": {"pl": "Pytania", "en": "Questions"},
-  "q1": {"pl": "Czy Hossa coś kosztuje?", "en": "Does Hossa cost anything?"},
-  "a1": {"pl": "W czasie testów nie. Testerzy dostają klucz za darmo.", "en": "Not during testing. Testers get their key for free."},
-  "q2": {"pl": "Czy Hossa może coś kupić albo sprzedać na moim koncie?", "en": "Can Hossa buy or sell anything in my account?"},
-  "a2": {"pl": "Nie. Hossa tylko czyta: wyciągi, które wgrywasz, i dane giełd krypto przez klucz tylko do odczytu. Nie składa zleceń.", "en": "No. Hossa only reads: the statements you load and crypto exchange data through a read-only key. It never places orders."},
-  "q3": {"pl": "Czy to porada inwestycyjna?", "en": "Is this investment advice?"},
-  "a3": {"pl": "Nie. Hossa pokazuje liczby i informacje o Twoim portfelu i rynku — nie rekomenduje kupna ani sprzedaży. Rozliczenie podatkowe sprawdź przed złożeniem.", "en": "No. Hossa shows numbers and information about your portfolio and the market — it doesn't recommend buying or selling. Check any tax figures before you file."},
-  "q4": {"pl": "Mój broker nie jest na liście — co wtedy?", "en": "My broker isn't on the list — what then?"},
-  "a4": {"pl": "Większość brokerów pozwala pobrać historię jako CSV — Hossa ma do tego ogólny import, w którym wskazujesz kolumny. Możesz też dopisywać transakcje ręcznie. Napisz, jakiego brokera potrzebujesz.", "en": "Most brokers let you download your history as CSV — Hossa has a general import where you point at the columns. You can also add trades by hand. Tell us which broker you need."},
-  "q5": {"pl": "Co z moimi danymi, gdy odinstaluję Hossę?", "en": "What happens to my data if I uninstall Hossa?"},
-  "a5": {"pl": "Są tylko na Twoim komputerze. Możesz je wcześniej wyeksportować albo usunąć w Ustawieniach → Usuwanie danych.", "en": "It's only on your computer. Export it first, or delete it in Settings → Delete data."},
-  "q6": {"pl": "A Mac albo telefon?", "en": "What about a Mac or a phone?"},
-  "a6": {"pl": "Na razie tylko Windows. Podgląd portfela na telefonie jest w planach.", "en": "Windows only for now. A portfolio viewer for the phone is planned."},
-
-  "plan_t": {"pl": "W planach", "en": "Coming up"},
-  "plan1": {"pl": "Podgląd portfela na telefonie", "en": "A portfolio viewer for your phone"},
-  "plan2": {"pl": "Więcej brokerów i giełd", "en": "More brokers and exchanges"},
-  "plan3": {"pl": "Wersja na Maca", "en": "A Mac version"},
-  "plan4": {"pl": "Więcej języków", "en": "More languages"},
-
-  "foot1": {"pl": "Hossa · wersja testowa", "en": "Hossa · beta"},
-  "foot2": {"pl": "Informacje w aplikacji nie są rekomendacją inwestycyjną. Zrzuty ekranu pokazują konto demonstracyjne z fikcyjnymi cenami.", "en": "Nothing in the app is investment advice. The screenshots show the demo account with made-up prices."},
-  "close": {"pl": "Zamknij", "en": "Close"}
+ "title": {
+  "pl": "Hossa — Twój portfel inwestycyjny w jednym miejscu (wersja testowa)",
+  "en": "Hossa — your whole portfolio in one place (beta)"
+ },
+ "desc": {
+  "pl": "Hossa zbiera XTB, Revolut, OKX i Binance w jednym portfelu: wartość, zyski, dywidendy, PIT-38 i codzienny dziennik z lektorem. Dane zostają na Twoim komputerze.",
+  "en": "Hossa brings XTB, Revolut, OKX and Binance into one portfolio: value, returns, dividends, taxes and a narrated daily brief. Your data stays on your computer."
+ },
+ "beta": {
+  "pl": "WERSJA TESTOWA",
+  "en": "BETA"
+ },
+ "nav_feat": {
+  "pl": "Co umie",
+  "en": "Features"
+ },
+ "nav_brief": {
+  "pl": "Dziennik",
+  "en": "Daily brief"
+ },
+ "nav_priv": {
+  "pl": "Prywatność",
+  "en": "Privacy"
+ },
+ "nav_start": {
+  "pl": "Jak zacząć",
+  "en": "Get started"
+ },
+ "hero_t": {
+  "pl": "Wszystkie Twoje rachunki.<br /><em>Jeden portfel.</em>",
+  "en": "All your accounts.<br /><em>One portfolio.</em>"
+ },
+ "hero_p": {
+  "pl": "Hossa zbiera XTB, Revolut, OKX i Binance w jednym miejscu: ile jest wart Twój portfel, ile naprawdę zarobiłeś, jakie dywidendy przyjdą, ile podatku zapłacisz. Do tego codzienny dziennik z lektorem, jak poranne wiadomości — tylko o Twoich inwestycjach.",
+  "en": "Hossa brings XTB, Revolut, OKX and Binance together: what your portfolio is worth, what you really earned, which dividends are coming and what you'll owe in tax. Plus a narrated daily brief — like the morning news, only about your own investments."
+ },
+ "dl": {
+  "pl": "⬇ Pobierz dla Windows",
+  "en": "⬇ Download for Windows"
+ },
+ "how_btn": {
+  "pl": "Jak zacząć?",
+  "en": "How to start?"
+ },
+ "ver_def": {
+  "pl": "Najnowsza wersja",
+  "en": "Latest version"
+ },
+ "ver_fmt": {
+  "pl": "Wersja {v} z {d}",
+  "en": "Version {v}, {d}"
+ },
+ "req": {
+  "pl": "Windows 10 / 11 · do działania potrzebny klucz testera",
+  "en": "Windows 10 / 11 · needs a tester key"
+ },
+ "demo_note": {
+  "pl": "Na wszystkich zrzutach: konto demonstracyjne — ceny i transakcje są fikcyjne.",
+  "en": "All screenshots show the demo account — the prices and trades are made up."
+ },
+ "alt_dash": {
+  "pl": "Pulpit Hossy: wartość portfela, wpłaty, zysk, zwrot i wykres wartości według kont",
+  "en": "Hossa's Dashboard: portfolio value, money in, profit, return and the value chart by account"
+ },
+ "steps_t": {
+  "pl": "Trzy kroki i gotowe",
+  "en": "Three steps, that's it"
+ },
+ "step1_t": {
+  "pl": "Wgraj wyciągi",
+  "en": "Load your statements"
+ },
+ "step1_p": {
+  "pl": "Pliki z XTB, Revolut czy Binance — albo połącz giełdę krypto kluczem tylko do odczytu.",
+  "en": "Files from XTB, Revolut or Binance — or connect a crypto exchange with a read-only key."
+ },
+ "step2_t": {
+  "pl": "Hossa liczy",
+  "en": "Hossa does the maths"
+ },
+ "step2_p": {
+  "pl": "Ceny, kursy walut, dywidendy, podatki i wyniki każdej pozycji — same się aktualizują.",
+  "en": "Prices, exchange rates, dividends, taxes and every position's result — kept up to date by itself."
+ },
+ "step3_t": {
+  "pl": "Słuchasz dziennika",
+  "en": "Listen to your brief"
+ },
+ "step3_p": {
+  "pl": "Po sesji minuta o Twoim portfelu: co zrobiło wynik, co na wykresach, co przed Tobą.",
+  "en": "After the session, a minute about your portfolio: what made the result, what the charts say, what's ahead."
+ },
+ "brokers": {
+  "pl": "Działa z",
+  "en": "Works with"
+ },
+ "csv": {
+  "pl": "dowolny plik CSV",
+  "en": "any CSV file"
+ },
+ "metals": {
+  "pl": "Revolut Metale",
+  "en": "Revolut Metals"
+ },
+ "feat_t": {
+  "pl": "Co umie Hossa",
+  "en": "What Hossa does"
+ },
+ "feat_p": {
+  "pl": "Wszystko, czego potrzebujesz, żeby wiedzieć, jak naprawdę idą Twoje inwestycje.",
+  "en": "Everything you need to know how your investments are really doing."
+ },
+ "f1_t": {
+  "pl": "Wszystkie konta razem",
+  "en": "All accounts together"
+ },
+ "f1_p": {
+  "pl": "Jedna wartość portfela w PLN, USD albo EUR — akcje, ETF-y, krypto, obligacje i gotówka.",
+  "en": "One portfolio value in PLN, USD or EUR — shares, ETFs, crypto, bonds and cash."
+ },
+ "f2_t": {
+  "pl": "Prawdziwy wynik",
+  "en": "Your real return"
+ },
+ "f2_p": {
+  "pl": "Zysk po odjęciu wpłat, zwrot ważony czasem (TWR) i Twoimi pieniędzmi, wynik każdego konta i pozycji.",
+  "en": "Profit after what you paid in, time- and money-weighted return, the result of every account and position."
+ },
+ "f3_t": {
+  "pl": "Dziennik z lektorem",
+  "en": "A narrated daily brief"
+ },
+ "f3_p": {
+  "pl": "Po każdej sesji: co zrobiło wynik, mapa portfela, Ty kontra rynek, sygnały z wykresów, tydzień przed nami.",
+  "en": "After every session: what made the result, the portfolio map, you vs the market, chart signals, the week ahead."
+ },
+ "f4_t": {
+  "pl": "Dywidendy",
+  "en": "Dividends"
+ },
+ "f4_p": {
+  "pl": "Co już wpłynęło, co i kiedy przyjdzie w ciągu 12 miesięcy, z podatkiem u źródła.",
+  "en": "What has come in, and what's coming over the next 12 months and when — withholding tax included."
+ },
+ "f5_t": {
+  "pl": "Podatki (PIT-38)",
+  "en": "Taxes"
+ },
+ "f5_p": {
+  "pl": "Zyski i dywidendy do zeznania, kursy NBP z dnia roboczego przed transakcją. Raport także dla innych krajów.",
+  "en": "Gains and dividends for your return, with the right exchange rates — Poland's PIT-38 or a report for any country."
+ },
+ "f6_t": {
+  "pl": "Prognoza",
+  "en": "Forecast"
+ },
+ "f6_p": {
+  "pl": "Tysiące symulowanych scenariuszy dla Twojego portfela: co jest prawdopodobne, a co możliwe.",
+  "en": "Thousands of simulated futures for your portfolio: what's likely and what's possible."
+ },
+ "f7_t": {
+  "pl": "Własne pulpity",
+  "en": "Your own dashboards"
+ },
+ "f7_p": {
+  "pl": "Do trzech własnych pulpitów z 46 klocków: liczby, wykresy, listy, cele z terminem, limity IKE / IKZE.",
+  "en": "Up to three dashboards of your own from 46 blocks: numbers, charts, lists, goals with a date, IKE / IKZE limits."
+ },
+ "f8_t": {
+  "pl": "Alerty",
+  "en": "Alerts"
+ },
+ "f8_p": {
+  "pl": "Powiadomienia o cenach z listy obserwowanych — działają w tle, także przy zamkniętym oknie.",
+  "en": "Price alerts on your Watchlist — working in the background, even with the window closed."
+ },
+ "brief_t": {
+  "pl": "Dziennik dnia",
+  "en": "The daily brief"
+ },
+ "brief_p": {
+  "pl": "Krótkie nagranie z animacjami i głosem — najpierw Twój portfel, potem rynek i wiadomości o spółkach, które masz. Dwa razy dziennie: po zamknięciu sesji i „teraz”, a w weekend — portfel na weekend i tydzień przed Tobą.",
+  "en": "A short recording with animations and a narrator — your portfolio first, then the market and news on the companies you own. Twice a day: after the session closes and \"right now\"; at the weekend, your portfolio and the week ahead."
+ },
+ "b_contrib": {
+  "pl": "Co zrobiło wynik — ile dodała lub odjęła każda pozycja",
+  "en": "What made the result — what each position added or took away"
+ },
+ "b_tiles": {
+  "pl": "Mapa portfela — kafelki wielkości pozycji w kolorze sesji",
+  "en": "The portfolio map — tiles as big as the positions, coloured by the session"
+ },
+ "b_periods": {
+  "pl": "Tydzień, miesiąc, rok — i rekord albo dystans do szczytu",
+  "en": "Week, month, year — and a new high or the distance from the peak"
+ },
+ "b_snapshot": {
+  "pl": "Portfel na weekend — z czego się składa",
+  "en": "Your portfolio this weekend — what it's made of"
+ },
+ "b_trend": {
+  "pl": "Trend w portfelu — pozycje nad i pod średnią z 200 sesji",
+  "en": "Trend check — positions above and below their 200-day average"
+ },
+ "b_levels": {
+  "pl": "Poziomy do obserwacji na następną sesję",
+  "en": "Levels to watch at the next session"
+ },
+ "b_week": {
+  "pl": "Tydzień przed nami — dywidendy, wyniki, dane, zamknięte giełdy",
+  "en": "The week ahead — dividends, results, data, closed markets"
+ },
+ "show1_k": {
+  "pl": "Wyniki",
+  "en": "Performance"
+ },
+ "show1_t": {
+  "pl": "Ile naprawdę zarobiłeś",
+  "en": "What you really earned"
+ },
+ "show1_p": {
+  "pl": "Wpłaty i wypłaty nie zniekształcają zwrotu. Widzisz wynik w czasie, po kontach i latach, obok porównania z indeksem.",
+  "en": "Deposits and withdrawals don't distort the return. See it over time, by account and by year, next to an index."
+ },
+ "show2_k": {
+  "pl": "Pozycje",
+  "en": "Holdings"
+ },
+ "show2_t": {
+  "pl": "Każda pozycja w jednej tabeli",
+  "en": "Every position in one table"
+ },
+ "show2_p": {
+  "pl": "Ile masz, za ile kupiłeś, ile jest warte teraz — z mapą portfela, gotówką i podziałem na klasy aktywów, konta i waluty.",
+  "en": "What you hold, what you paid, what it's worth now — with a portfolio map, cash and the split by asset class, account and currency."
+ },
+ "show3_k": {
+  "pl": "Dywidendy",
+  "en": "Dividends"
+ },
+ "show3_t": {
+  "pl": "Pieniądze, które same przychodzą",
+  "en": "Money that comes in by itself"
+ },
+ "show3_p": {
+  "pl": "Miesiąc po miesiącu: co wypłacono, co jest w drodze i czego się spodziewać — sprawdzone z Twoimi wyciągami.",
+  "en": "Month by month: what was paid, what's on its way and what to expect — checked against your statements."
+ },
+ "show4_k": {
+  "pl": "Prognoza",
+  "en": "Forecast"
+ },
+ "show4_t": {
+  "pl": "Gdzie może być Twój portfel za rok",
+  "en": "Where your portfolio could be in a year"
+ },
+ "show4_p": {
+  "pl": "Tysiące scenariuszy z kilku modeli: zły, środkowy i dobry przypadek, szansa na stratę i na osiągnięcie Twojego celu.",
+  "en": "Thousands of futures from several models: the bad, middle and good case, the chance of a loss and of reaching your goal."
+ },
+ "show5_k": {
+  "pl": "IKE · IKZE · PPK · OKI",
+  "en": "Polish tax-free accounts"
+ },
+ "show5_t": {
+  "pl": "Konta z ulgą podatkową",
+  "en": "Tax-advantaged accounts"
+ },
+ "show5_p": {
+  "pl": "Ile tegorocznego limitu już wpłaciłeś, ile zostało, ulga w PIT z IKZE i podatek, którego nie płacisz. OKI gotowe na 2027.",
+  "en": "Polish IKE, IKZE, PPK and OKI accounts: how much of this year's limit you've paid in, what's left, the tax relief and the tax you don't pay."
+ },
+ "priv_t": {
+  "pl": "Twoje dane zostają u Ciebie",
+  "en": "Your data stays with you"
+ },
+ "priv_p": {
+  "pl": "Hossa nie ma konta w chmurze ani serwera, na który wysyła Twój portfel. Wszystko — transakcje, wyciągi, wyniki — jest zapisane tylko na Twoim komputerze. Usuwasz je jednym przyciskiem w Ustawieniach.",
+  "en": "Hossa has no cloud account and no server it sends your portfolio to. Everything — trades, statements, results — is kept only on your computer. Delete it with one button in Settings."
+ },
+ "net_t": {
+  "pl": "Z czym Hossa łączy się przez internet",
+  "en": "What Hossa connects to on the internet"
+ },
+ "net1": {
+  "pl": "<b>Notowania i kursy walut</b> (m.in. Yahoo Finance, NBP) — wysyła tylko symbole, o których ceny pyta.",
+  "en": "<b>Prices and exchange rates</b> (Yahoo Finance, the Polish central bank and others) — only the symbols it asks about."
+ },
+ "net2": {
+  "pl": "<b>Nagłówki wiadomości</b> o spółkach, które masz.",
+  "en": "<b>News headlines</b> about the companies you own."
+ },
+ "net3": {
+  "pl": "<b>Giełdy krypto</b> (OKX, Binance) — tylko jeśli sam je połączysz, kluczem tylko do odczytu.",
+  "en": "<b>Crypto exchanges</b> (OKX, Binance) — only if you connect them yourself, with a read-only key."
+ },
+ "net4": {
+  "pl": "<b>Aktualizacje</b> — sprawdza nowe wersje na GitHubie.",
+  "en": "<b>Updates</b> — it checks GitHub for new versions."
+ },
+ "net5": {
+  "pl": "<b>Klucz testera</b> — raz dziennie krótka informacja: numer klucza, imię, na które został wydany, plan, daty i wersja aplikacji. <b>Nic o portfelu.</b>",
+  "en": "<b>Your tester key</b> — once a day a short note: the key's number, the name it was issued to, the plan, its dates and the app version. <b>Nothing about your portfolio.</b>"
+ },
+ "net6": {
+  "pl": "<b>Zgłoszenia problemów</b> — tylko gdy sam je wyślesz.",
+  "en": "<b>Problem reports</b> — only when you send one."
+ },
+ "new_t": {
+  "pl": "Co nowego",
+  "en": "What's new"
+ },
+ "new_p": {
+  "pl": "Lista zmian ostatniej wersji (po angielsku, tak jak w aplikacji).",
+  "en": "The changes in the latest version."
+ },
+ "new_all": {
+  "pl": "Wszystkie wersje i zmiany",
+  "en": "All versions and changes"
+ },
+ "start_t": {
+  "pl": "Jak zacząć",
+  "en": "Get started"
+ },
+ "start_p": {
+  "pl": "Hossa jest w fazie testów — działa z kluczem testera.",
+  "en": "Hossa is in testing — it works with a tester key."
+ },
+ "s1_t": {
+  "pl": "Zdobądź klucz testera",
+  "en": "Get a tester key"
+ },
+ "s1_p": {
+  "pl": "Napisz na <a href=\"mailto:hossaapplication@gmail.com\">hossaapplication@gmail.com</a> — w kilka słów, kim jesteś i na jakich rachunkach inwestujesz. Klucz przyjdzie mailem.",
+  "en": "Write to <a href=\"mailto:hossaapplication@gmail.com\">hossaapplication@gmail.com</a> — a few words about you and where you invest. The key comes by e-mail."
+ },
+ "s2_t": {
+  "pl": "Pobierz i zainstaluj",
+  "en": "Download and install"
+ },
+ "s2_p": {
+  "pl": "Przycisk „Pobierz dla Windows” na górze. Instalator nie jest jeszcze podpisany certyfikatem, więc Windows może pokazać ostrzeżenie SmartScreen: kliknij „Więcej informacji”, potem „Uruchom mimo to”.",
+  "en": "Use \"Download for Windows\" at the top. The installer isn't signed with a certificate yet, so Windows may show a SmartScreen warning: click \"More info\", then \"Run anyway\"."
+ },
+ "s3_t": {
+  "pl": "Wpisz klucz i wgraj wyciągi",
+  "en": "Enter the key and load your statements"
+ },
+ "s3_p": {
+  "pl": "Jeśli wolisz najpierw się rozejrzeć, włącz konto demonstracyjne i zobacz wszystko na fikcyjnych danych.",
+  "en": "If you'd like to look around first, switch on the demo account and see everything on made-up data."
+ },
+ "s4_t": {
+  "pl": "Daj znać, co myślisz",
+  "en": "Tell us what you think"
+ },
+ "s4_p": {
+  "pl": "W aplikacji jest przycisk do zgłaszania problemów i pomysłów — każde zgłoszenie jest czytane.",
+  "en": "There's a button in the app for problems and ideas — every report is read."
+ },
+ "faq_t": {
+  "pl": "Pytania",
+  "en": "Questions"
+ },
+ "q1": {
+  "pl": "Czy Hossa coś kosztuje?",
+  "en": "Does Hossa cost anything?"
+ },
+ "a1": {
+  "pl": "W czasie testów nie. Testerzy dostają klucz za darmo.",
+  "en": "Not during testing. Testers get their key for free."
+ },
+ "q2": {
+  "pl": "Czy Hossa może coś kupić albo sprzedać na moim koncie?",
+  "en": "Can Hossa buy or sell anything in my account?"
+ },
+ "a2": {
+  "pl": "Nie. Hossa tylko czyta: wyciągi, które wgrywasz, i dane giełd krypto przez klucz tylko do odczytu. Nie składa zleceń.",
+  "en": "No. Hossa only reads: the statements you load and crypto exchange data through a read-only key. It never places orders."
+ },
+ "q3": {
+  "pl": "Czy to porada inwestycyjna?",
+  "en": "Is this investment advice?"
+ },
+ "a3": {
+  "pl": "Nie. Hossa pokazuje liczby i informacje o Twoim portfelu i rynku — nie rekomenduje kupna ani sprzedaży. Rozliczenie podatkowe sprawdź przed złożeniem.",
+  "en": "No. Hossa shows numbers and information about your portfolio and the market — it doesn't recommend buying or selling. Check any tax figures before you file."
+ },
+ "q4": {
+  "pl": "Mój broker nie jest na liście — co wtedy?",
+  "en": "My broker isn't on the list — what then?"
+ },
+ "a4": {
+  "pl": "Większość brokerów pozwala pobrać historię jako CSV — Hossa ma do tego ogólny import, w którym wskazujesz kolumny. Możesz też dopisywać transakcje ręcznie. Napisz, jakiego brokera potrzebujesz.",
+  "en": "Most brokers let you download your history as CSV — Hossa has a general import where you point at the columns. You can also add trades by hand. Tell us which broker you need."
+ },
+ "q5": {
+  "pl": "Co z moimi danymi, gdy odinstaluję Hossę?",
+  "en": "What happens to my data if I uninstall Hossa?"
+ },
+ "a5": {
+  "pl": "Są tylko na Twoim komputerze. Możesz je wcześniej wyeksportować albo usunąć w Ustawieniach → Usuwanie danych.",
+  "en": "It's only on your computer. Export it first, or delete it in Settings → Delete data."
+ },
+ "q6": {
+  "pl": "A Mac albo telefon?",
+  "en": "What about a Mac or a phone?"
+ },
+ "a6": {
+  "pl": "Na razie tylko Windows. Podgląd portfela na telefonie jest w planach.",
+  "en": "Windows only for now. A portfolio viewer for the phone is planned."
+ },
+ "plan_t": {
+  "pl": "W planach",
+  "en": "Coming up"
+ },
+ "plan1": {
+  "pl": "Podgląd portfela na telefonie",
+  "en": "A portfolio viewer for your phone"
+ },
+ "plan2": {
+  "pl": "Więcej brokerów i giełd",
+  "en": "More brokers and exchanges"
+ },
+ "plan3": {
+  "pl": "Wersja na Maca",
+  "en": "A Mac version"
+ },
+ "plan4": {
+  "pl": "Więcej języków",
+  "en": "More languages"
+ },
+ "foot1": {
+  "pl": "Hossa · wersja testowa",
+  "en": "Hossa · beta"
+ },
+ "foot2": {
+  "pl": "Informacje w aplikacji nie są rekomendacją inwestycyjną. Zrzuty ekranu pokazują konto demonstracyjne z fikcyjnymi cenami.",
+  "en": "Nothing in the app is investment advice. The screenshots show the demo account with made-up prices."
+ },
+ "close": {
+  "pl": "Zamknij",
+  "en": "Close"
+ },
+ "contact": {
+  "pl": "Kontakt: <a href=\"mailto:hossaapplication@gmail.com\">hossaapplication@gmail.com</a>",
+  "en": "Contact: <a href=\"mailto:hossaapplication@gmail.com\">hossaapplication@gmail.com</a>"
+ },
+ "q7": {
+  "pl": "Jak się z Wami skontaktować?",
+  "en": "How do I get in touch?"
+ },
+ "a7": {
+  "pl": "Mailem: <a href=\"mailto:hossaapplication@gmail.com\">hossaapplication@gmail.com</a>. Na proste pytania od ręki odpowie też Hoss — byk w prawym dolnym rogu.",
+  "en": "By e-mail: <a href=\"mailto:hossaapplication@gmail.com\">hossaapplication@gmail.com</a>. For quick questions, ask Hoss — the bull in the bottom-right corner."
+ },
+ "bot_open": {
+  "pl": "Zapytaj Hossa",
+  "en": "Ask Hoss"
+ },
+ "bot_sub": {
+  "pl": "byk od pytań o Hossę",
+  "en": "the bull who answers questions about Hossa"
+ },
+ "bot_hi": {
+  "pl": "Cześć! Jestem Hoss. Odpowiem na pytania o aplikację — o cenę, klucz testera, brokerów czy prywatność. Pytaj śmiało.",
+  "en": "Hi! I'm Hoss. I answer questions about the app — the price, tester keys, brokers or privacy. Go ahead."
+ },
+ "bot_ph": {
+  "pl": "Napisz pytanie…",
+  "en": "Type a question…"
+ },
+ "bot_send": {
+  "pl": "Wyślij",
+  "en": "Send"
+ },
+ "bot_close": {
+  "pl": "Zamknij czat",
+  "en": "Close the chat"
+ },
+ "bot_note": {
+  "pl": "Hoss odpowiada z gotowej listy, nie jest AI i nic nie zapisuje.",
+  "en": "Hoss answers from a fixed list — it isn't AI and keeps nothing."
+ }
 }
