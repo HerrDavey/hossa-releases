@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hossa — Twój portfel inwestycyjny w jednym miejscu (wersja testowa)</title>
+<meta name="description" content="Hossa zbiera XTB, Revolut, OKX i Binance w jednym portfelu: wartość, zyski, dywidendy, PIT-38 i codzienny dziennik z lektorem. Dane zostają na Twoim komputerze." />
+<meta property="og:title" content="Hossa — Twój portfel w jednym miejscu" />
+<meta property="og:description" content="Wszystkie Twoje rachunki w jednym miejscu. Dane tylko na Twoim komputerze. Wersja testowa." />
+<meta property="og:image" content="img/dashboard.jpg" />
+<link rel="icon" href="logo.svg" />
+<style>
+  :root {--bg: #05070a; --card: rgba(255,255,255,.045); --line: rgba(255,255,255,.1); --txt: #eef2f0; --mut: rgba(238,242,240,.66);
+    --g1: #12B76A; --g2: #8CFFC0; --acc: #3cf2a1;}
+  * {box-sizing: border-box;}
+  html {scroll-behavior: smooth;}
+  body {margin: 0; background: var(--bg); color: var(--txt); font: 17px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif;
+    background-image: radial-gradient(1200px 600px at 75% -10%, rgba(18,183,106,.16), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(60,242,161,.07), transparent 60%);}
+  a {color: var(--g2);}
+  .wrap {max-width: 1120px; margin: 0 auto; padding: 0 24px;}
+  nav {display: flex; align-items: center; gap: 12px; padding: 20px 0;}
+  nav b {font-size: 1.25rem; letter-spacing: .01em;} nav .sp {flex: 1;}
+  nav a.l {color: var(--mut); text-decoration: none; font-size: .95rem; margin-left: 18px;} nav a.l:hover {color: var(--txt);}
+  .beta {font-size: .7rem; font-weight: 800; letter-spacing: .08em; padding: 3px 8px; border-radius: 99px; background: rgba(255,177,71,.18); color: #ffc779;}
+  header.hero {display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 48px 0 40px;}
+  h1 {font-size: clamp(2.2rem, 4.6vw, 3.5rem); line-height: 1.08; margin: 0 0 18px; letter-spacing: -.02em;}
+  h1 em {font-style: normal; background: linear-gradient(90deg, var(--g1), var(--g2)); -webkit-background-clip: text; background-clip: text; color: transparent;}
+  .lead {font-size: 1.15rem; color: var(--mut); margin: 0 0 28px; max-width: 34em;}
+  .btns {display: flex; gap: 12px; flex-wrap: wrap; align-items: center;}
+  .btn {display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 14px; font-weight: 700; text-decoration: none;
+    border: 1px solid var(--line); color: var(--txt); background: var(--card); transition: transform .15s, box-shadow .15s;}
+  .btn:hover {transform: translateY(-1px);}
+  .btn.main {background: linear-gradient(135deg, var(--g1), #2fd48c); color: #032012; border: 0; box-shadow: 0 10px 30px rgba(18,183,106,.35);}
+  .btn.main:hover {box-shadow: 0 14px 38px rgba(18,183,106,.5);}
+  .small {font-size: .85rem; color: var(--mut);}
+  .logo-stage {display: grid; place-items: center;}
+  .logo-stage svg {width: min(300px, 70vw); height: auto; filter: drop-shadow(0 30px 60px rgba(18,183,106,.25));}
+  section {padding: 56px 0;}
+  h2 {font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 10px; letter-spacing: -.01em;}
+  .sub {color: var(--mut); margin: 0 0 30px; max-width: 46em;}
+  .grid {display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px;}
+  .card {background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px;}
+  .card h3 {margin: 6px 0 6px; font-size: 1.08rem;} .card p {margin: 0; color: var(--mut); font-size: .95rem;}
+  .ic {font-size: 1.5rem;}
+  .shot {border-radius: 16px; border: 1px solid var(--line); width: 100%; height: auto; display: block; box-shadow: 0 30px 80px rgba(0,0,0,.5);}
+  .shots {display: grid; grid-template-columns: 1fr 1fr; gap: 18px;}
+  .shots figure {margin: 0;} .shots figcaption {color: var(--mut); font-size: .88rem; margin-top: 8px;}
+  .shots .wide {grid-column: 1 / -1;}
+  .tag {display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .05em; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,.08); color: var(--mut); margin-left: 6px;}
+  .priv {display: grid; grid-template-columns: .9fr 1.1fr; gap: 30px; align-items: start;}
+  .priv ul {margin: 0; padding-left: 1.1em; color: var(--mut);} .priv li {margin: 6px 0;} .priv b {color: var(--txt);}
+  ol.steps {counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px;}
+  ol.steps li {counter-increment: s; position: relative; padding: 18px 20px 18px 66px; background: var(--card); border: 1px solid var(--line); border-radius: 16px;}
+  ol.steps li::before {content: counter(s); position: absolute; left: 20px; top: 16px; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+    font-weight: 900; background: rgba(18,183,106,.2); color: var(--g2);}
+  ol.steps p {margin: 4px 0 0; color: var(--mut); font-size: .95rem;}
+  details {background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin: 10px 0;}
+  summary {cursor: pointer; font-weight: 700;} details p {color: var(--mut); margin: 10px 0 2px;}
+  footer {padding: 40px 0 60px; color: var(--mut); font-size: .85rem; border-top: 1px solid var(--line); margin-top: 30px;}
+  #ver {font-weight: 600;}
+  @media (max-width: 860px) {header.hero, .priv, .shots {grid-template-columns: 1fr;} .logo-stage {order: -1;} nav a.l {display: none;}}
+
+  /* the animated logo ("Shards"), the same as the app's loading screen */
+  .hl {overflow: visible; animation: all 3.4s infinite;}
+  .hl * {transform-box: fill-box;}
+  @keyframes all {0%, 88% {opacity: 1; transform: none;} 100% {opacity: 0; transform: scale(.96);}}
+  .shard {transform-box: view-box; transform-origin: 128px 128px; animation: shard 3.4s infinite cubic-bezier(.2, 1.1, .3, 1);}
+  .s1 {--dx: -60px; --dy: -60px; --r: -25deg;} .s2 {--dx: 60px; --dy: -60px; --r: 25deg;}
+  .s3 {--dx: 60px; --dy: 60px; --r: -25deg;} .s4 {--dx: -60px; --dy: 60px; --r: 25deg;}
+  @keyframes shard {0% {opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r));} 15%, 100% {opacity: 1; transform: none;}}
+  .cut {stroke-dasharray: 400; animation: cut 3.4s infinite;}
+  @keyframes cut {0%, 16% {opacity: 0; stroke-dashoffset: 400;} 17% {opacity: 1; stroke-dashoffset: 400;} 22% {opacity: 1; stroke-dashoffset: 0;} 26%, 100% {opacity: 0; stroke-dashoffset: -400;}}
+  .horn {fill: none; stroke-width: 22; stroke-linecap: round; animation: pop 3.4s infinite cubic-bezier(.2, 1.6, .4, 1);}
+  .hlh {transform-origin: 0 0;} .hrh {transform-origin: 100% 0;}
+  @keyframes pop {0%, 20% {opacity: 0; transform: scale(.2);} 31%, 100% {opacity: 1; transform: none;}}
+  .flash {transform-origin: center; animation: flash 3.4s infinite ease-out;}
+  @keyframes flash {0%, 17% {opacity: 0; transform: scale(.4);} 18% {opacity: 1; transform: scale(.4);} 30%, 100% {opacity: 0; transform: scale(5);}}
+  .head {animation: drop 3.4s infinite cubic-bezier(.3, 1.6, .5, 1);}
+  @keyframes drop {0%, 29% {opacity: 0; transform: translateY(-70px);} 34% {opacity: 1;} 45%, 100% {opacity: 1; transform: none;}}
+  .shine {transform-box: view-box; animation: shine 3.4s infinite ease-in-out;}
+  @keyframes shine {0%, 44% {transform: rotate(20deg) translateX(0);} 65%, 100% {transform: rotate(20deg) translateX(460px);}}
+  .glow {animation: glow 3.4s infinite ease-in-out;}
+  @keyframes glow {0%, 45% {opacity: 0;} 58% {opacity: .9;} 80%, 100% {opacity: 0;}}
+  @media (prefers-reduced-motion: reduce) {.hl, .hl * {animation: none !important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <img src="logo.svg" alt="" width="30" height="30" /><b>Hossa</b><span class="beta">WERSJA TESTOWA</span>
+    <span class="sp"></span>
+    <a class="l" href="#co-umie">Co umie</a><a class="l" href="#prywatnosc">Prywatność</a><a class="l" href="#jak-zaczac">Jak zacząć</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Wszystkie Twoje rachunki.<br /><em>Jeden portfel.</em></h1>
+      <p class="lead">Hossa zbiera XTB, Revolut, OKX i Binance w jednym miejscu: ile jest wart Twój portfel, ile naprawdę zarobiłeś,
+        jakie dywidendy przyjdą, ile podatku zapłacisz. Do tego codzienny dziennik z lektorem, jak poranne wiadomości —
+        tylko o Twoich inwestycjach.</p>
+      <div class="btns">
+        <a class="btn main" id="dl" href="https://github.com/HerrDavey/hossa-releases/releases/latest">⬇ Pobierz dla Windows</a>
+        <a class="btn" href="#jak-zaczac">Jak zacząć?</a>
+      </div>
+      <p class="small" style="margin-top:14px"><span id="ver">Najnowsza wersja</span> · Windows 10 / 11 · do działania potrzebny klucz testera</p>
+    </div>
+    <div class="logo-stage" aria-hidden="true">
+      <svg class="hl" viewBox="0 0 256 256">
+        <defs>
+          <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="40" y1="220" x2="220" y2="40"><stop offset="0" stop-color="#12B76A"/><stop offset="1" stop-color="#8CFFC0"/></linearGradient>
+          <radialGradient id="bg" gradientUnits="userSpaceOnUse" cx="77" cy="51" r="256"><stop offset="0" stop-color="#17221C"/><stop offset="1" stop-color="#040605"/></radialGradient>
+          <linearGradient id="blade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#d9fff0"/></linearGradient>
+          <clipPath id="tile"><rect width="256" height="256" rx="56"/></clipPath>
+        </defs>
+        <g clip-path="url(#tile)">
+          <polygon class="shard s1" points="0,0 256,0 128,128" fill="url(#bg)"/>
+          <polygon class="shard s2" points="256,0 256,256 128,128" fill="url(#bg)"/>
+          <polygon class="shard s3" points="256,256 0,256 128,128" fill="url(#bg)"/>
+          <polygon class="shard s4" points="0,256 0,0 128,128" fill="url(#bg)"/>
+          <line class="cut" x1="30" y1="40" x2="226" y2="190" stroke="url(#blade)" stroke-width="6" stroke-linecap="round"/>
+          <line class="cut" x1="226" y1="40" x2="30" y2="190" stroke="url(#blade)" stroke-width="6" stroke-linecap="round"/>
+          <path class="horn hlh" d="M52 64 C 56 118, 88 140, 112 140" stroke="url(#g)"/>
+          <path class="horn hrh" d="M204 64 C 200 118, 168 140, 144 140" stroke="url(#g)"/>
+          <circle class="flash" cx="128" cy="115" r="10" fill="#d9fff0"/>
+          <path class="head" d="M98 140 H 158 L 146 196 Q 128 214 110 196 Z" fill="url(#g)"/>
+          <rect class="shine" x="-120" y="-20" width="40" height="300" fill="#fff" opacity=".12"/>
+        </g>
+        <rect class="glow" width="256" height="256" rx="56" fill="none" stroke="#3cf2a1" stroke-width="3"/>
+      </svg>
+    </div>
+  </header>
+
+  <section style="padding-top:10px">
+    <img class="shot" src="img/dashboard.jpg" alt="Pulpit Hossy: wartość portfela, wpłaty, zysk, zwrot i wykres wartości według kont" width="1440" height="900" loading="eager" />
+    <p class="small" style="margin-top:10px">Na wszystkich zrzutach: konto demonstracyjne — ceny i transakcje są fikcyjne.</p>
+  </section>
+
+  <section id="co-umie">
+    <h2>Co umie Hossa</h2>
+    <p class="sub">Wgrywasz wyciągi z rachunków (albo łączysz giełdę krypto kluczem tylko do odczytu) — resztę Hossa liczy sama.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🧺</div><h3>Wszystkie konta razem</h3><p>XTB, Revolut (akcje i metale), OKX, Binance i inne z pliku CSV. Jedna wartość portfela w PLN, USD albo EUR.</p></div>
+      <div class="card"><div class="ic">📈</div><h3>Prawdziwy wynik</h3><p>Zysk po odjęciu wpłat, zwrot ważony czasem (TWR) i Twoimi pieniędzmi, wynik każdego konta i każdej pozycji.</p></div>
+      <div class="card"><div class="ic">🎙️</div><h3>Dziennik z lektorem</h3><p>Po każdej sesji: co zrobiło wynik, mapa portfela, Ty kontra rynek, sygnały z wykresów, tydzień przed nami.</p></div>
+      <div class="card"><div class="ic">💰</div><h3>Dywidendy</h3><p>Co już wpłynęło, co i kiedy przyjdzie w ciągu 12 miesięcy, z podatkiem u źródła.</p></div>
+      <div class="card"><div class="ic">🧾</div><h3>Podatki (PIT-38)</h3><p>Zyski i dywidendy do zeznania, kursy NBP z dnia przed transakcją. IKE, IKZE, PPK i OKI poza PIT-38.</p></div>
+      <div class="card"><div class="ic">🔮</div><h3>Prognoza</h3><p>Tysiące symulowanych scenariuszy dla Twojego portfela: co jest prawdopodobne, a co możliwe.</p></div>
+      <div class="card"><div class="ic">🧩</div><h3>Własne pulpity</h3><p>Do trzech własnych pulpitów z 46 klocków: liczby, wykresy, listy, cele z terminem, limity IKE / IKZE.</p></div>
+      <div class="card"><div class="ic">🔔</div><h3>Alerty</h3><p>Powiadomienia o cenach z listy obserwowanych — działają w tle, także przy zamkniętym oknie.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dziennik dnia</h2>
+    <p class="sub">Krótkie nagranie z animacjami i głosem: najpierw Twój portfel, potem rynek i wiadomości o spółkach, które masz.</p>
+    <div class="shots">
+      <figure><img class="shot" src="img/brief_contrib.jpg" alt="Slajd dziennika: co zrobiło wynik sesji, pozycja po pozycji" width="960" height="600" loading="lazy" /><figcaption>Co zrobiło wynik — ile dodała lub odjęła każda pozycja</figcaption></figure>
+      <figure><img class="shot" src="img/brief_tiles.jpg" alt="Slajd dziennika: mapa portfela, kafelki wielkości pozycji w kolorze ruchu sesji" width="960" height="600" loading="lazy" /><figcaption>Mapa portfela — kafelki wielkości pozycji</figcaption></figure>
+      <figure><img class="shot" src="img/holdings.jpg" alt="Strona Pozycje: tabela pozycji i mapa" width="1440" height="900" loading="lazy" /><figcaption>Pozycje: każda pozycja, gotówka i podział portfela</figcaption></figure>
+      <figure><img class="shot" src="img/performance.jpg" alt="Strona Wyniki: zwrot w czasie" width="1440" height="900" loading="lazy" /><figcaption>Wyniki: zwrot bez zniekształceń przez wpłaty</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="prywatnosc">
+    <div class="priv">
+      <div>
+        <h2>Twoje dane zostają u Ciebie</h2>
+        <p class="sub">Hossa nie ma konta w chmurze ani serwera, na który wysyła Twój portfel. Wszystko — transakcje, wyciągi,
+          wyniki — jest zapisane tylko na Twoim komputerze. Usuwasz je jednym przyciskiem w Ustawieniach.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Z czym Hossa łączy się przez internet</h3>
+        <ul>
+          <li><b>Notowania i kursy walut</b> (m.in. Yahoo Finance, NBP) — wysyła tylko symbole, o których ceny pyta.</li>
+          <li><b>Nagłówki wiadomości</b> o spółkach, które masz.</li>
+          <li><b>Giełdy krypto</b> (OKX, Binance) — tylko jeśli sam je połączysz, kluczem tylko do odczytu.</li>
+          <li><b>Aktualizacje</b> — sprawdza nowe wersje na GitHubie.</li>
+          <li><b>Klucz testera</b> — raz dziennie krótka informacja: numer klucza, imię, na które został wydany, plan, daty i wersja
+            aplikacji. <b>Nic o portfelu.</b></li>
+          <li><b>Zgłoszenia problemów</b> — tylko gdy sam je wyślesz.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="jak-zaczac">
+    <h2>Jak zacząć</h2>
+    <p class="sub">Hossa jest w fazie testów — działa z kluczem testera.</p>
+    <ol class="steps">
+      <li><b>Zdobądź klucz testera</b><p id="contact">Klucz dostajesz bezpośrednio od autora Hossy — napisz do niego tam, skąd znasz aplikację.</p></li>
+      <li><b>Pobierz i zainstaluj</b><p>Przycisk „Pobierz dla Windows” na górze. Instalator nie jest jeszcze podpisany certyfikatem,
+        więc Windows może pokazać ostrzeżenie SmartScreen: kliknij „Więcej informacji”, potem „Uruchom mimo to”.</p></li>
+      <li><b>Wpisz klucz i wgraj wyciągi</b><p>Jeśli wolisz najpierw się rozejrzeć, włącz konto demonstracyjne i zobacz wszystko na fikcyjnych danych.</p></li>
+      <li><b>Daj znać, co myślisz</b><p>W aplikacji jest przycisk do zgłaszania problemów i pomysłów — każde zgłoszenie jest czytane.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Pytania</h2>
+    <details><summary>Czy Hossa coś kosztuje?</summary><p>W czasie testów nie. Testerzy dostają klucz za darmo.</p></details>
+    <details><summary>Czy Hossa może coś kupić albo sprzedać na moim koncie?</summary><p>Nie. Hossa tylko czyta: wyciągi, które wgrywasz, i dane giełd krypto przez klucz tylko do odczytu. Nie składa zleceń.</p></details>
+    <details><summary>Czy to porada inwestycyjna?</summary><p>Nie. Hossa pokazuje liczby i informacje o Twoim portfelu i rynku — nie rekomenduje kupna ani sprzedaży. Rozliczenie podatkowe sprawdź przed złożeniem.</p></details>
+    <details><summary>A Mac albo telefon?</summary><p>Na razie tylko Windows. Wersja na telefon jest w planach.</p></details>
+  </section>
+
+  <footer>
+    Hossa · wersja testowa · <a href="https://github.com/HerrDavey/hossa-releases/releases">wszystkie wersje i lista zmian</a><br />
+    Informacje w aplikacji nie są rekomendacją inwestycyjną. Zrzuty ekranu pokazują konto demonstracyjne z fikcyjnymi cenami.
+  </footer>
+</div>
+<script>
+  // the newest installer straight from GitHub (falls back to the releases page)
+  fetch("https://api.github.com/repos/HerrDavey/hossa-releases/releases/latest").then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) return;
+    const exe = (d.assets || []).find(a => /\.exe$/i.test(a.name));
+    if (exe) document.getElementById("dl").href = exe.browser_download_url;
+    const v = (d.tag_name || "").replace(/^v/, "");
+    const when = d.published_at ? new Date(d.published_at).toLocaleDateString("pl-PL", {day: "numeric", month: "long", year: "numeric"}) : "";
+    if (v) document.getElementById("ver").textContent = `Wersja ${v}` + (when ? ` z ${when}` : "");
+  }).catch(() => {});
+</script>
+</body>
+</html>
